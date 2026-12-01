@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math 5 Differential Calculus — Exam Review, Formula Bank &amp; 100-Point Exam Portal</title>
+<style>
+  :root {
+    --navy-950: #0a1026;
+    --navy-900: #0f172a;
+    --navy-800: #1e3a8a;
+    --indigo-600: #2563eb;
+    --indigo-500: #3b82f6;
+    --indigo-100: #dbeafe;
+    --indigo-50: #eff6ff;
+    --emerald-700: #047857;
+    --emerald-600: #059669;
+    --emerald-100: #d1fae5;
+    --emerald-50: #ecfdf5;
+    --amber-700: #b45309;
+    --amber-600: #d97706;
+    --amber-100: #fef3c7;
+    --amber-50: #fffbeb;
+    --rose-700: #be123c;
+    --rose-600: #dc2626;
+    --rose-100: #ffe4e6;
+    --rose-50: #fff1f2;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 14px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--slate-100);
+    color: var(--slate-800);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .hidden { display: none !important; }
+  .mono { font-family: 'Consolas', 'Courier New', monospace; }
+
+  /* Mathematical Typography */
+  .math {
+    font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    font-size: 1.03em;
+    color: var(--slate-900);
+  }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 3px;
+    font-size: 0.92em;
+    line-height: 1.15;
+  }
+  .frac > .num {
+    border-bottom: 1.5px solid currentColor;
+    padding: 0 4px 2px;
+  }
+  .frac > .den {
+    padding: 2px 4px 0;
+  }
+  .lim {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1.05;
+    margin-right: 4px;
+  }
+  .lim > .lim-op { font-weight: 700; font-style: normal; }
+  .lim > .lim-sub { font-size: 0.76em; }
+  .sqrt {
+    display: inline-flex;
+    align-items: baseline;
+  }
+  .sqrt-rad {
+    border-top: 1.4px solid currentColor;
+    padding: 0 2px;
+  }
+
+  /* Top Navigation Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(10, 16, 38, 0.25);
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0.7rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .brand { display: flex; align-items: center; gap: 0.75rem; }
+  .brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--r-md);
+    background: linear-gradient(135deg, var(--indigo-500), var(--emerald-600));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+  }
+  .brand-title { margin: 0; font-size: 1.02rem; font-weight: 800; line-height: 1.2; }
+  .brand-sub { margin: 0; font-size: 0.74rem; color: #cbd5e1; }
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px;
+    border-radius: var(--r-md);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 0.48rem 0.9rem;
+    border-radius: 7px;
+    cursor: pointer;
+    min-height: 36px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+  .nav-btn.active { background: var(--indigo-600); color: #fff; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.5); }
+
+  /* Main Container */
+  .main-wrap {
+    flex: 1;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 3rem;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Reusable UI Controls */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border: none;
+    border-radius: var(--r-md);
+    padding: 0.52rem 1rem;
+    min-height: 36px;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--indigo-600); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--indigo-500); }
+  .btn-dark { background: var(--navy-900); color: #fff; }
+  .btn-dark:hover:not(:disabled) { background: var(--navy-800); }
+  .btn-emerald { background: var(--emerald-600); color: #fff; }
+  .btn-emerald:hover:not(:disabled) { background: var(--emerald-700); }
+  .btn-amber { background: var(--amber-600); color: #fff; }
+  .btn-amber:hover:not(:disabled) { background: var(--amber-700); }
+  .btn-outline { background: #fff; color: var(--slate-700); border: 1px solid var(--slate-300); }
+  .btn-outline:hover:not(:disabled) { border-color: var(--indigo-600); color: var(--indigo-600); background: var(--indigo-50); }
+  .btn-sm { padding: 0.34rem 0.7rem; font-size: 0.78rem; min-height: 30px; border-radius: var(--r-sm); }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 1.35rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: var(--indigo-100);
+    color: var(--navy-800);
+  }
+  .badge.emerald { background: var(--emerald-100); color: var(--emerald-700); }
+  .badge.amber { background: var(--amber-100); color: var(--amber-700); }
+  .badge.rose { background: var(--rose-100); color: var(--rose-700); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+  .select-in, .text-in, .area-in {
+    font-family: inherit;
+    font-size: 0.88rem;
+    color: var(--slate-900);
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-sm);
+    padding: 0.48rem 0.75rem;
+  }
+  .select-in:focus, .text-in:focus, .area-in:focus {
+    outline: none;
+    border-color: var(--indigo-600);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+  .text-in { width: 100%; max-width: 440px; }
+  .area-in { width: 100%; min-height: 82px; resize: vertical; }
+
+  /* =====================================================================
+     TAB 1: REVIEW (PDF-STYLE STUDY DOCUMENT)
+     ===================================================================== */
+  .review-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .review-layout { display: flex; align-items: flex-start; gap: 1.4rem; }
+  .toc-sidebar {
+    width: 265px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 80px;
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 1rem;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+  }
+  .toc-title {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate-500);
+    margin: 0 0 0.65rem 0;
+  }
+  .toc-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+  .toc-list a {
+    display: block;
+    text-decoration: none;
+    color: var(--slate-700);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.42rem 0.6rem;
+    border-radius: var(--r-sm);
+  }
+  .toc-list a:hover { background: var(--indigo-50); color: var(--indigo-600); }
+
+  .pdf-page {
+    flex: 1;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: 6px;
+    box-shadow: 0 12px 30px -6px rgba(15, 23, 42, 0.14);
+    padding: 2.2rem 2.4rem;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .pdf-doc-header { border-bottom: 4px solid var(--navy-800); padding-bottom: 0.9rem; margin-bottom: 1.6rem; }
+  .pdf-title { font-family: Georgia, 'Times New Roman', serif; font-size: 1.75rem; color: var(--navy-900); margin: 0.3rem 0; line-height: 1.25; }
+  .pdf-sub { margin: 0; font-size: 0.9rem; color: var(--slate-600); }
+  .pdf-section { scroll-margin-top: 86px; margin-bottom: 2.2rem; }
+  .sec-head { border-left: 4px solid var(--indigo-600); padding-left: 0.8rem; margin-bottom: 0.9rem; }
+  .sec-tag { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--emerald-700); display: block; }
+  .sec-head h2 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.26rem; color: var(--navy-900); margin: 0.12rem 0 0 0; }
+  .pdf-page h3 { font-size: 0.98rem; color: var(--slate-900); margin: 1.05rem 0 0.45rem 0; }
+  .pdf-page p, .pdf-page li { font-size: 0.89rem; color: var(--slate-700); }
+  .pdf-page ul, .pdf-page ol { padding-left: 1.25rem; margin: 0.35rem 0 0.85rem 0; }
+  .pdf-page li { margin-bottom: 0.3rem; }
+
+  .theorem-box {
+    background: var(--indigo-50);
+    border: 1px solid var(--indigo-100);
+    border-left: 4px solid var(--indigo-600);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+    padding: 0.85rem 1rem;
+    margin: 0.85rem 0;
+    font-size: 0.88rem;
+  }
+  .theorem-box strong.th-title { color: var(--navy-800); display: block; margin-bottom: 0.25rem; }
+
+  .example-card {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-md);
+    padding: 0.9rem 1.05rem;
+    margin: 0.8rem 0;
+  }
+  .example-card .ex-q {
+    font-weight: 700;
+    color: var(--slate-900);
+    margin-bottom: 0.45rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px dashed var(--slate-300);
+  }
+  .example-card .ex-sol {
+    font-size: 0.87rem;
+    color: var(--slate-700);
+    line-height: 1.65;
+  }
+  .ans-pill {
+    display: inline-block;
+    background: var(--emerald-100);
+    color: var(--emerald-700);
+    font-weight: 800;
+    padding: 0.12rem 0.55rem;
+    border-radius: 5px;
+    font-size: 0.84rem;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin: 0.8rem 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin: 0.8rem 0; }
+  .mini-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--r-md); padding: 0.85rem 0.95rem; }
+  .mini-box h4 { margin: 0 0 0.35rem 0; font-size: 0.9rem; color: var(--navy-800); }
+
+  .table-wrap { overflow-x: auto; margin: 0.85rem 0 1.1rem; border: 1px solid var(--slate-300); border-radius: var(--r-sm); }
+  table.study-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 540px; }
+  table.study-table th { background: var(--navy-800); color: #fff; text-align: left; padding: 0.6rem 0.7rem; border: 1px solid var(--navy-800); }
+  table.study-table td { padding: 0.55rem 0.7rem; border: 1px solid var(--slate-300); vertical-align: top; }
+  table.study-table tbody tr:nth-child(even) { background: var(--slate-50); }
+
+  figure.svg-fig { margin: 1.1rem 0; padding: 0.8rem; background: var(--slate-50); border: 1px solid var(--slate-300); border-radius: var(--r-md); }
+  figure.svg-fig svg { width: 100%; height: auto; display: block; background: #fff; border-radius: 5px; }
+  figure.svg-fig figcaption { margin-top: 0.55rem; font-size: 0.79rem; color: var(--slate-600); }
+
+  .resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin-top: 0.8rem; }
+  .res-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.75rem 0.9rem;
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-md);
+    text-decoration: none;
+    color: var(--slate-800);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .res-link:hover { border-color: var(--indigo-600); background: var(--indigo-50); }
+  .res-link strong { color: var(--indigo-600); font-size: 0.87rem; }
+  .res-link span { font-size: 0.76rem; color: var(--slate-500); word-break: break-all; }
+
+  /* =====================================================================
+     TAB 2: FORMULA BANK & INTERACTIVE UNIT CIRCLE
+     ===================================================================== */
+  .uc-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+    margin-bottom: 1.5rem;
+  }
+  .uc-svg-wrap {
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 1rem;
+  }
+  .uc-svg-wrap svg { width: 100%; max-width: 520px; height: auto; display: block; margin: 0 auto; }
+  .uc-node { cursor: pointer; transition: transform 0.12s; }
+  .uc-node:hover circle.dot { r: 9; }
+  .uc-inspector {
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .trig-val-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .trig-cell {
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--r-sm);
+    padding: 0.55rem 0.75rem;
+  }
+  .trig-cell .t-fn { font-size: 0.75rem; font-weight: 800; color: var(--slate-500); text-transform: uppercase; }
+  .trig-cell .t-v { font-size: 0.98rem; font-weight: 800; color: var(--navy-900); margin-top: 2px; }
+  .astc-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    text-align: center;
+  }
+  .astc-card {
+    padding: 0.55rem 0.4rem;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--slate-200);
+    background: var(--slate-50);
+    font-size: 0.76rem;
+  }
+  .astc-card strong { display: block; font-size: 0.85rem; color: var(--indigo-600); }
+
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .f-card {
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 1.15rem;
+  }
+  .f-card h3 {
+    margin: 0 0 0.65rem 0;
+    font-size: 0.98rem;
+    color: var(--navy-800);
+    border-bottom: 2px solid var(--indigo-100);
+    padding-bottom: 0.4rem;
+  }
+  .f-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.87rem; }
+  .f-list li {
+    padding: 0.4rem 0.6rem;
+    background: var(--slate-50);
+    border-radius: var(--r-sm);
+    border-left: 3px solid var(--indigo-500);
+  }
+
+  .algo-card {
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .algo-card h3 { margin: 0.25rem 0 0.65rem; font-size: 1.02rem; color: var(--navy-900); }
+  .algo-steps { margin: 0; padding-left: 1.3rem; font-size: 0.88rem; color: var(--slate-700); }
+  .algo-steps li { margin-bottom: 0.38rem; }
+  .trap-box {
+    margin-top: 0.7rem;
+    padding: 0.65rem 0.85rem;
+    background: var(--amber-50);
+    border-left: 4px solid var(--amber-600);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    font-size: 0.83rem;
+    color: var(--slate-800);
+  }
+
+  /* =====================================================================
+     TAB 3 & TAB 4: EXAM & QUIZ ENGINE
+     ===================================================================== */
+  .header-banner {
+    background: linear-gradient(135deg, #fff, var(--slate-50));
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 1.3rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+  .sticky-progress {
+    position: sticky;
+    top: 64px;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-md);
+    padding: 0.7rem 1rem;
+    margin-bottom: 1.15rem;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+  }
+  .progress-track { width: 100%; height: 8px; background: var(--slate-200); border-radius: 999px; overflow: hidden; margin-top: 0.45rem; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--indigo-600), var(--emerald-600)); transition: width 0.2s ease; }
+  .timer-pill { font-family: 'Consolas', 'Courier New', monospace; font-size: 0.86rem; font-weight: 800; padding: 0.22rem 0.6rem; border-radius: 6px; background: var(--navy-900); color: #fff; }
+  .timer-pill.warn { background: var(--rose-600); }
+
+  .part-card {
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 1.35rem;
+    margin-bottom: 1.35rem;
+    scroll-margin-top: 150px;
+  }
+  .part-head { border-bottom: 2px solid var(--slate-200); padding-bottom: 0.65rem; margin-bottom: 1.1rem; }
+  .part-head h3 { margin: 0.25rem 0 0.15rem; font-size: 1.12rem; color: var(--navy-900); }
+  .part-head p { margin: 0; font-size: 0.82rem; color: var(--slate-600); }
+
+  .q-card {
+    border: 1px solid var(--slate-200);
+    background: var(--slate-50);
+    border-radius: var(--r-md);
+    padding: 0.95rem 1.05rem;
+    margin-bottom: 0.9rem;
+  }
+  .q-card.correct { border-color: var(--emerald-600); background: var(--emerald-50); }
+  .q-card.incorrect { border-color: var(--rose-600); background: var(--rose-50); }
+  .q-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.7rem; margin-bottom: 0.65rem; }
+  .q-text { margin: 0; font-size: 0.92rem; font-weight: 700; color: var(--slate-900); }
+  .q-tag { font-size: 0.7rem; font-weight: 700; padding: 0.18rem 0.5rem; border-radius: 5px; background: var(--slate-200); color: var(--slate-700); white-space: nowrap; flex-shrink: 0; }
+
+  .opt-list { display: flex; flex-direction: column; gap: 0.4rem; }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    text-align: left;
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-sm);
+    font-family: inherit;
+    font-size: 0.86rem;
+    color: var(--slate-800);
+    cursor: pointer;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--indigo-600); background: var(--indigo-50); }
+  .opt-btn.selected { border-color: var(--indigo-600); background: var(--indigo-50); font-weight: 700; box-shadow: 0 0 0 1px var(--indigo-600); }
+  .opt-btn.ans-ok { border-color: var(--emerald-600); background: var(--emerald-100); color: #064e3b; font-weight: 700; }
+  .opt-btn.ans-bad { border-color: var(--rose-600); background: var(--rose-100); color: #881337; }
+  .odd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+
+  .fb-box {
+    margin-top: 0.7rem;
+    padding: 0.7rem 0.85rem;
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-sm);
+    font-size: 0.83rem;
+    color: var(--slate-700);
+  }
+  .sr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--slate-200); }
+  .sr-pt { border: 1px solid var(--slate-300); background: #fff; color: var(--slate-700); font-weight: 700; font-size: 0.76rem; padding: 0.3rem 0.6rem; border-radius: 6px; cursor: pointer; }
+  .sr-pt.active { background: var(--indigo-600); color: #fff; border-color: var(--indigo-600); }
+
+  .results-box {
+    background: #fff;
+    border: 2px solid var(--indigo-600);
+    border-radius: var(--r-lg);
+    padding: 1.35rem;
+    margin-bottom: 1.35rem;
+    box-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.12);
+  }
+  .score-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; margin: 1rem 0 1.2rem; }
+  .score-tile { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--r-md); padding: 0.75rem; text-align: center; }
+  .score-tile .lbl { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--slate-500); }
+  .score-tile .val { font-size: 1.12rem; font-weight: 800; color: var(--navy-900); margin-top: 0.2rem; }
+  .mastery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; margin-top: 0.7rem; }
+  .m-card { padding: 0.65rem 0.75rem; border-radius: var(--r-sm); border: 1px solid var(--slate-200); background: var(--slate-50); font-size: 0.78rem; }
+  .m-bar-bg { height: 7px; background: var(--slate-200); border-radius: 999px; overflow: hidden; margin-top: 0.35rem; }
+  .m-bar-fill { height: 100%; border-radius: 999px; }
+
+  .quiz-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    background: #fff;
+    border: 1px solid var(--slate-300);
+    border-radius: var(--r-lg);
+    padding: 1.15rem;
+    margin-bottom: 1.15rem;
+  }
+  .f-lbl { display: block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-500); margin-bottom: 0.45rem; }
+  .chk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem; font-size: 0.82rem; font-weight: 600; }
+  .chk-grid label { display: flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+
+  footer.site-footer {
+    background: #fff;
+    border-top: 1px solid var(--slate-300);
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.79rem;
+    color: var(--slate-500);
+  }
+
+  @media (max-width: 960px) {
+    .toc-sidebar { display: none; }
+    .pdf-page { padding: 1.4rem 1.15rem; }
+    .uc-layout, .formula-grid, .quiz-filters { grid-template-columns: 1fr; }
+    .score-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mastery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .grid-2, .grid-3, .odd-grid, .resource-grid, .mastery-grid { grid-template-columns: 1fr; }
+    .topbar-inner { justify-content: center; }
+    .pdf-title { font-size: 1.4rem; }
+  }
+  @media print {
+    body { background: #fff !important; }
+    .topbar, .review-toolbar, .toc-sidebar, .site-footer, #panel-formulas, #panel-exam, #panel-quiz { display: none !important; }
+    #panel-review { display: block !important; }
+    .main-wrap { padding: 0 !important; max-width: 100% !important; }
+    .pdf-page { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
+    figure.svg-fig, table.study-table, tr, .example-card, .theorem-box { break-inside: avoid; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">M5</div>
+      <div>
+        <h1 class="brand-title">Math 5 Differential Calculus &mdash; Exam Review &amp; Portal</h1>
+        <p class="brand-sub">Lessons 3.6.1&ndash;3.8.2 (Transcendental &amp; Squeeze Limits) &amp; Lessons 4.1&ndash;4.3.2 (Continuity)</p>
+      </div>
+    </div>
+    <nav class="nav-tabs" id="main-nav" role="tablist" aria-label="Portal Navigation">
+      <button type="button" class="nav-btn active" data-tab="review" role="tab" aria-selected="true">Review</button>
+      <button type="button" class="nav-btn" data-tab="formulas" role="tab" aria-selected="false">Formula Bank &amp; Unit Circle</button>
+      <button type="button" class="nav-btn" data-tab="exam" role="tab" aria-selected="false">Exam</button>
+      <button type="button" class="nav-btn" data-tab="quiz" role="tab" aria-selected="false">Quiz</button>
+    </nav>
+  </div>
+</header>
+
+<main class="main-wrap">
+
+  <!-- =================================================================== -->
+  <!-- TAB 1: REVIEW (PDF-STYLE PRINTABLE STUDY GUIDE)                     -->
+  <!-- =================================================================== -->
+  <section id="panel-review" class="tab-panel active">
+    <div class="review-toolbar">
+      <div class="row">
+        <label for="toc-select" style="font-size:0.78rem;font-weight:800;text-transform:uppercase;color:var(--slate-600);">Jump to Lesson:</label>
+        <select id="toc-select" class="select-in">
+          <option value="sec-361">1. Lesson 3.6.1: Limits of Exponential Functions</option>
+          <option value="sec-362">2. Lesson 3.6.2: Limits of Logarithmic Functions</option>
+          <option value="sec-370">3. Lesson 3.7: The Squeeze (Sandwich) Theorem</option>
+          <option value="sec-380">4. Lessons 3.8.1 &amp; 3.8.2: Trigonometric Limits</option>
+          <option value="sec-410">5. Lesson 4.1: Continuity at a Number</option>
+          <option value="sec-420">6. Lessons 4.2.1 &amp; 4.2.2: Types of Discontinuity</option>
+          <option value="sec-430">7. Lessons 4.3.1 &amp; 4.3.2: Continuity on an Interval</option>
+          <option value="sec-res">8. Curated Online Practice Resources</option>
+        </select>
+      </div>
+      <button type="button" id="btn-print-pdf" class="btn btn-dark">Print / Save as PDF</button>
+    </div>
+
+    <div class="review-layout">
+      <aside class="toc-sidebar" aria-label="Study Guide Contents">
+        <h2 class="toc-title">Exam Coverage Map</h2>
+        <ul class="toc-list">
+          <li><a href="#sec-361">1. Exponential Limits (3.6.1)</a></li>
+          <li><a href="#sec-362">2. Logarithmic Limits (3.6.2)</a></li>
+          <li><a href="#sec-370">3. Squeeze Theorem (3.7)</a></li>
+          <li><a href="#sec-380">4. Trig Limits (3.8.1&ndash;3.8.2)</a></li>
+          <li><a href="#sec-410">5. Continuity at a Number (4.1)</a></li>
+          <li><a href="#sec-420">6. Discontinuities (4.2.1&ndash;4.2.2)</a></li>
+          <li><a href="#sec-430">7. Interval Continuity (4.3.1&ndash;4.3.2)</a></li>
+          <li><a href="#sec-res">8. External Practice Links</a></li>
+        </ul>
+      </aside>
+
+      <article class="pdf-page">
+        <header class="pdf-doc-header">
+          <span class="badge">Mathematics 5 &bull; Differential Calculus Reviewer</span>
+          <h1 class="pdf-title">Limits of Transcendental Functions &amp; Continuity</h1>
+          <p class="pdf-sub">Complete lecture synthesis for Lessons 3.6.1&ndash;3.8.2 and Lessons 4.1&ndash;4.3.2, featuring theorems, 6 annotated vector graphs, and step-by-step worked examples.</p>
+        </header>
+
+        <!-- SECTION 1: LESSON 3.6.1 -->
+        <section id="sec-361" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Section 1 &bull; Lesson 3.6.1</span>
+            <h2>Limits of Exponential Functions</h2>
+          </div>
+          <p>An exponential function has the form <span class="math">f(x) = b<sup>x</sup></span> where <span class="math">b &gt; 0</span> and <span class="math">b &ne; 1</span>. Its domain is <span class="math">(&minus;&infin;, &infin;)</span>, its range is <span class="math">(0, &infin;)</span>, its y-intercept is <span class="math">(0, 1)</span>, and the x-axis (<span class="math">y = 0</span>) is a <strong>horizontal asymptote</strong>.</p>
+
+          <div class="theorem-box">
+            <strong class="th-title">Core Exponential Limit Theorems (Theorems 1&ndash;4)</strong>
+            <div class="grid-2" style="margin:0.4rem 0 0;">
+              <div>
+                <strong>Case A: Growth (<span class="math">b &gt; 1</span>, e.g., <span class="math">e<sup>x</sup>, 2<sup>x</sup></span>)</strong>
+                <ul style="margin:0.25rem 0 0;">
+                  <li><span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;&minus;&infin;</span></span> b<sup>x</sup> = 0</span></li>
+                  <li><span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;+&infin;</span></span> b<sup>x</sup> = +&infin;</span></li>
+                </ul>
+              </div>
+              <div>
+                <strong>Case B: Decay (<span class="math">0 &lt; b &lt; 1</span>, e.g., <span class="math">(1/2)<sup>x</sup></span>)</strong>
+                <ul style="margin:0.25rem 0 0;">
+                  <li><span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;&minus;&infin;</span></span> b<sup>x</sup> = +&infin;</span></li>
+                  <li><span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;+&infin;</span></span> b<sup>x</sup> = 0</span></li>
+                </ul>
+              </div>
+            </div>
+            <p style="margin:0.45rem 0 0;"><strong>Composition Property:</strong> If <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> g(x) = L</span> (finite), then <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> b<sup>g(x)</sup> = b<sup>L</sup></span>.</p>
+          </div>
+
+          <figure class="svg-fig">
+            <svg viewBox="0 0 760 225" role="img" aria-label="Exponential Functions Growth vs Decay Graphs">
+              <rect x="0" y="0" width="760" height="225" fill="#fff"/>
+              <!-- Left Graph: b > 1 -->
+              <rect x="12" y="10" width="356" height="205" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="190" y="29" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Exponential Growth: f(x) = b&#x02E3; (b &gt; 1)</text>
+              <line x1="35" y1="165" x2="345" y2="165" stroke="#334155" stroke-width="1.5"/>
+              <line x1="190" y1="42" x2="190" y2="195" stroke="#334155" stroke-width="1.5"/>
+              <line x1="35" y1="165" x2="345" y2="165" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <path d="M 42 163 Q 130 161, 190 132 T 275 48" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+              <circle cx="190" cy="132" r="4.5" fill="#2563eb"/>
+              <text x="198" y="136" font-size="10" font-weight="bold" fill="#1e3a8a">(0, 1)</text>
+              <text x="95" y="154" font-size="9.5" font-weight="bold" fill="#dc2626">lim (x&rarr;&minus;&infin;) = 0 (HA: y=0)</text>
+              <text x="275" y="65" font-size="9.5" font-weight="bold" fill="#2563eb">lim (x&rarr;+&infin;) = +&infin;</text>
+
+              <!-- Right Graph: 0 < b < 1 -->
+              <rect x="392" y="10" width="356" height="205" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="570" y="29" font-size="11.5" font-weight="bold" fill="#047857" text-anchor="middle">Exponential Decay: f(x) = b&#x02E3; (0 &lt; b &lt; 1)</text>
+              <line x1="415" y1="165" x2="725" y2="165" stroke="#334155" stroke-width="1.5"/>
+              <line x1="570" y1="42" x2="570" y2="195" stroke="#334155" stroke-width="1.5"/>
+              <line x1="415" y1="165" x2="725" y2="165" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <path d="M 485 48 Q 525 102, 570 132 T 718 163" fill="none" stroke="#059669" stroke-width="2.8"/>
+              <circle cx="570" cy="132" r="4.5" fill="#059669"/>
+              <text x="578" y="136" font-size="10" font-weight="bold" fill="#047857">(0, 1)</text>
+              <text x="430" y="65" font-size="9.5" font-weight="bold" fill="#059669">lim (x&rarr;&minus;&infin;) = +&infin;</text>
+              <text x="645" y="154" font-size="9.5" font-weight="bold" fill="#dc2626">lim (x&rarr;+&infin;) = 0</text>
+            </svg>
+            <figcaption><strong>Figure 1 (Lesson 3.6.1):</strong> End-behavior comparison for exponential functions with base <span class="math">b &gt; 1</span> versus <span class="math">0 &lt; b &lt; 1</span>.</figcaption>
+          </figure>
+
+          <div class="example-card">
+            <div class="ex-q">Worked Example 1A (Substitution <span class="math">m = 1/x</span>): Evaluate (a) <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0<sup>&minus;</sup></span></span> e<sup>1/x</sup></span>, (b) <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0<sup>+</sup></span></span> e<sup>&minus;1/x</sup></span>, and (c) <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0<sup>&minus;</sup></span></span> e<sup>&minus;1/x</sup></span>.</div>
+            <div class="ex-sol">
+              <strong>(a)</strong> Let <span class="math">m = 1/x</span>. As <span class="math">x &rarr; 0<sup>&minus;</sup></span>, <span class="math">m &rarr; &minus;&infin;</span>. Since <span class="math">e &gt; 1</span>, <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">m&rarr;&minus;&infin;</span></span> e<sup>m</sup> = </span> <span class="ans-pill">0</span>.<br>
+              <strong>(b)</strong> Let <span class="math">m = &minus;1/x</span>. As <span class="math">x &rarr; 0<sup>+</sup></span>, <span class="math">1/x &rarr; +&infin;</span>, so <span class="math">m &rarr; &minus;&infin;</span>. Thus <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">m&rarr;&minus;&infin;</span></span> e<sup>m</sup> = </span> <span class="ans-pill">0</span>.<br>
+              <strong>(c)</strong> Let <span class="math">m = &minus;1/x</span>. As <span class="math">x &rarr; 0<sup>&minus;</sup></span>, <span class="math">1/x &rarr; &minus;&infin;</span>, so <span class="math">m &rarr; +&infin;</span>. Thus <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">m&rarr;+&infin;</span></span> e<sup>m</sup> = </span> <span class="ans-pill">+&infin;</span>.
+            </div>
+          </div>
+
+          <div class="example-card">
+            <div class="ex-q">Worked Example 1B (Dividing by Dominant Term): Evaluate <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;+&infin;</span></span> <span class="frac"><span class="num">2e<sup>x</sup></span><span class="den">e<sup>x</sup> &minus; 5</span></span></span> and <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;&minus;&infin;</span></span> <span class="frac"><span class="num">2e<sup>x</sup></span><span class="den">e<sup>x</sup> &minus; 5</span></span></span>.</div>
+            <div class="ex-sol">
+              <strong>At <span class="math">+&infin;</span> (<span class="math">&infin;/&infin;</span> form):</strong> Divide numerator and denominator by <span class="math">e<sup>x</sup></span>:
+              <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;+&infin;</span></span> <span class="frac"><span class="num">2</span><span class="den">1 &minus; 5e<sup>&minus;x</sup></span></span> = <span class="frac"><span class="num">2</span><span class="den">1 &minus; 0</span></span> = </span> <span class="ans-pill">2</span>.<br>
+              <strong>At <span class="math">&minus;&infin;</span> (Direct limit):</strong> Since <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;&minus;&infin;</span></span> e<sup>x</sup> = 0</span>, direct evaluation gives <span class="math"><span class="frac"><span class="num">2(0)</span><span class="den">0 &minus; 5</span></span> = </span> <span class="ans-pill">0</span>.
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: LESSON 3.6.2 -->
+        <section id="sec-362" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Section 2 &bull; Lesson 3.6.2</span>
+            <h2>Limits of Logarithmic Functions</h2>
+          </div>
+          <p>For <span class="math">f(x) = log<sub>b</sub>(x)</span> (<span class="math">b &gt; 0, b &ne; 1</span>), the domain is <span class="math">(0, &infin;)</span>, the range is <span class="math">(&minus;&infin;, &infin;)</span>, the x-intercept is <span class="math">(1, 0)</span>, and the y-axis (<span class="math">x = 0</span>) is a <strong>vertical asymptote</strong>.</p>
+
+          <div class="theorem-box">
+            <strong class="th-title">Core Logarithmic Limit Theorems (Theorems 1&ndash;4)</strong>
+            <div class="grid-2" style="margin:0.4rem 0 0;">
+              <div>
+                <strong>Case A: <span class="math">b &gt; 1</span> (e.g., <span class="math">ln x, log<sub>10</sub> x</span>)</strong>
+                <ul style="margin:0.25rem 0 0;">
+                  <li><span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0<sup>+</sup></span></span> log<sub>b</sub>(x) = &minus;&infin;</span></li>
+                  <li><span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;+&infin;</span></span> log<sub>b</sub>(x) = +&infin;</span></li>
+                </ul>
+              </div>
+              <div>
+                <strong>Case B: <span class="math">0 &lt; b &lt; 1</span> (e.g., <span class="math">log<sub>1/2</sub>(x)</span>)</strong>
+                <ul style="margin:0.25rem 0 0;">
+                  <li><span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0<sup>+</sup></span></span> log<sub>b</sub>(x) = +&infin;</span></li>
+                  <li><span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;+&infin;</span></span> log<sub>b</sub>(x) = &minus;&infin;</span></li>
+                </ul>
+              </div>
+            </div>
+            <p style="margin:0.45rem 0 0;"><strong>Composition Property:</strong> If <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> g(x) = L &gt; 0</span>, then <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> log<sub>b</sub>(g(x)) = log<sub>b</sub>(L)</span>.</p>
+          </div>
+
+          <figure class="svg-fig">
+            <svg viewBox="0 0 760 225" role="img" aria-label="Logarithmic Functions Graphs">
+              <rect x="0" y="0" width="760" height="225" fill="#fff"/>
+              <rect x="12" y="10" width="356" height="205" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="190" y="29" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Logarithmic Function: f(x) = log&#x2082;(x) (b &gt; 1)</text>
+              <line x1="35" y1="115" x2="345" y2="115" stroke="#334155" stroke-width="1.5"/>
+              <line x1="95" y1="40" x2="95" y2="202" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <path d="M 99 196 Q 108 135, 145 115 T 335 55" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+              <circle cx="145" cy="115" r="4.5" fill="#2563eb"/>
+              <text x="150" y="129" font-size="10" font-weight="bold" fill="#1e3a8a">(1, 0)</text>
+              <text x="105" y="192" font-size="9.5" font-weight="bold" fill="#dc2626">lim (x&rarr;0&#x207A;) = &minus;&infin; (VA: x=0)</text>
+              <text x="245" y="54" font-size="9.5" font-weight="bold" fill="#2563eb">lim (x&rarr;+&infin;) = +&infin;</text>
+
+              <rect x="392" y="10" width="356" height="205" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <text x="570" y="29" font-size="11.5" font-weight="bold" fill="#047857" text-anchor="middle">Logarithmic Function: f(x) = log&#x2081;/&#x2082;(x) (0 &lt; b &lt; 1)</text>
+              <line x1="415" y1="115" x2="725" y2="115" stroke="#334155" stroke-width="1.5"/>
+              <line x1="475" y1="40" x2="475" y2="202" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <path d="M 479 44 Q 488 95, 525 115 T 715 175" fill="none" stroke="#059669" stroke-width="2.8"/>
+              <circle cx="525" cy="115" r="4.5" fill="#059669"/>
+              <text x="530" y="105" font-size="10" font-weight="bold" fill="#047857">(1, 0)</text>
+              <text x="485" y="54" font-size="9.5" font-weight="bold" fill="#059669">lim (x&rarr;0&#x207A;) = +&infin; (VA: x=0)</text>
+              <text x="630" y="185" font-size="9.5" font-weight="bold" fill="#dc2626">lim (x&rarr;+&infin;) = &minus;&infin;</text>
+            </svg>
+            <figcaption><strong>Figure 2 (Lesson 3.6.2):</strong> Asymptotic behavior near <span class="math">x = 0<sup>+</sup></span> and <span class="math">x &rarr; +&infin;</span> for logarithmic bases <span class="math">b &gt; 1</span> and <span class="math">0 &lt; b &lt; 1</span>.</figcaption>
+          </figure>
+
+          <div class="example-card">
+            <div class="ex-q">Worked Example 2: Evaluate (a) <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0<sup>+</sup></span></span> ln(<span class="frac"><span class="num">1</span><span class="den">x<sup>2</sup></span></span>)</span>, (b) <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;1<sup>+</sup></span></span> ln(<span class="frac"><span class="num">x &minus; 1</span><span class="den">x</span></span>)</span>, and (c) <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0<sup>&minus;</sup></span></span> ln(1 &minus; e<sup>x</sup>)</span>.</div>
+            <div class="ex-sol">
+              <strong>(a)</strong> As <span class="math">x &rarr; 0<sup>+</sup></span>, the inner argument <span class="math">u = 1/x<sup>2</sup> &rarr; +&infin;</span>. Since <span class="math">e &gt; 1</span>, <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">u&rarr;+&infin;</span></span> ln(u) = </span> <span class="ans-pill">+&infin;</span>.<br>
+              <strong>(b)</strong> As <span class="math">x &rarr; 1<sup>+</sup></span>, <span class="math">x &minus; 1 &rarr; 0<sup>+</sup></span> and <span class="math">x &rarr; 1</span>, so <span class="math">u = (x &minus; 1)/x &rarr; 0<sup>+</sup></span>. Thus <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">u&rarr;0<sup>+</sup></span></span> ln(u) = </span> <span class="ans-pill">&minus;&infin;</span>.<br>
+              <strong>(c)</strong> As <span class="math">x &rarr; 0<sup>&minus;</sup></span>, <span class="math">e<sup>x</sup> &rarr; 1<sup>&minus;</sup></span>, so <span class="math">u = 1 &minus; e<sup>x</sup> &rarr; 0<sup>+</sup></span>. Thus <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">u&rarr;0<sup>+</sup></span></span> ln(u) = </span> <span class="ans-pill">&minus;&infin;</span>.
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: LESSON 3.7 -->
+        <section id="sec-370" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Section 3 &bull; Lesson 3.7</span>
+            <h2>The Squeeze (Sandwich) Theorem</h2>
+          </div>
+          <div class="theorem-box">
+            <strong class="th-title">Theorem (The Squeeze / Sandwich Theorem)</strong>
+            Suppose <span class="math">f(x) &le; g(x) &le; h(x)</span> for all <span class="math">x</span> in an open interval containing <span class="math">c</span> (except possibly at <span class="math">c</span> itself). If <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> f(x) = L</span> and <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> h(x) = L</span>, then <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> g(x) = L</span>.
+          </div>
+
+          <figure class="svg-fig">
+            <svg viewBox="0 0 760 205" role="img" aria-label="Squeeze Theorem Pinching Graph">
+              <rect x="0" y="0" width="760" height="205" fill="#fff"/>
+              <text x="380" y="22" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Squeeze Theorem Visualization: &minus;x&sup2; &le; x&sup2; sin(1/x) &le; x&sup2; at x = 0</text>
+              <line x1="80" y1="110" x2="680" y2="110" stroke="#334155" stroke-width="1.4"/>
+              <line x1="380" y1="32" x2="380" y2="192" stroke="#334155" stroke-width="1.4"/>
+              <!-- Upper parabola y = x^2 -->
+              <path d="M 150 38 Q 380 182, 610 38" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+              <text x="618" y="45" font-size="10" font-weight="bold" fill="#2563eb">h(x) = x&sup2;</text>
+              <!-- Lower parabola y = -x^2 -->
+              <path d="M 150 182 Q 380 38, 610 182" fill="none" stroke="#059669" stroke-width="2.4"/>
+              <text x="618" y="185" font-size="10" font-weight="bold" fill="#059669">f(x) = &minus;x&sup2;</text>
+              <!-- Oscillating middle function -->
+              <path d="M 170 54 L 205 162 L 238 68 L 270 148 L 298 82 L 322 134 L 342 94 L 358 122 L 370 104 L 380 110 L 390 116 L 402 98 L 418 126 L 438 86 L 462 138 L 490 72 L 522 152 L 555 58 L 590 166" fill="none" stroke="#d97706" stroke-width="2"/>
+              <circle cx="380" cy="110" r="5.5" fill="#dc2626"/>
+              <text x="392" y="102" font-size="10.5" font-weight="bold" fill="#dc2626">Pinched at (0, 0) &rArr; L = 0</text>
+            </svg>
+            <figcaption><strong>Figure 3 (Lesson 3.7):</strong> Because <span class="math">&minus;1 &le; sin(1/x) &le; 1</span> for <span class="math">x &ne; 0</span>, multiplying by <span class="math">x<sup>2</sup> &gt; 0</span> traps <span class="math">g(x) = x<sup>2</sup>sin(1/x)</span> between <span class="math">&minus;x<sup>2</sup></span> and <span class="math">x<sup>2</sup></span>.</figcaption>
+          </figure>
+
+          <div class="example-card">
+            <div class="ex-q">Worked Example 3: Evaluate (a) <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;+&infin;</span></span> <span class="frac"><span class="num">2x<sup>2</sup> &minus; cos(4x)</span><span class="den">x<sup>2</sup> &minus; 1</span></span></span>, (b) <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0</span></span> x<sup>2</sup>e<sup>sin(1/x)</sup></span>, and (c) <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0<sup>+</sup></span></span> x(&LeftFloor;1/x&RightFloor; + &LeftFloor;2/x&RightFloor; + &hellip; + &LeftFloor;15/x&RightFloor;)</span>.</div>
+            <div class="ex-sol">
+              <strong>(a)</strong> Since <span class="math">&minus;1 &le; cos(4x) &le; 1</span>, for <span class="math">x &gt; 1</span> we have <span class="math"><span class="frac"><span class="num">2x<sup>2</sup> &minus; 1</span><span class="den">x<sup>2</sup> &minus; 1</span></span> &le; <span class="frac"><span class="num">2x<sup>2</sup> &minus; cos(4x)</span><span class="den">x<sup>2</sup> &minus; 1</span></span> &le; <span class="frac"><span class="num">2x<sup>2</sup> + 1</span><span class="den">x<sup>2</sup> &minus; 1</span></span></span>. Both outer limits as <span class="math">x &rarr; +&infin;</span> equal <span class="math">2</span>, so by the Squeeze Theorem the limit is <span class="ans-pill">2</span>.<br>
+              <strong>(b)</strong> Since <span class="math">&minus;1 &le; sin(1/x) &le; 1</span> and <span class="math">e<sup>u</sup></span> is increasing, <span class="math">e<sup>&minus;1</sup> &le; e<sup>sin(1/x)</sup> &le; e<sup>1</sup></span>. Multiply by <span class="math">x<sup>2</sup> &ge; 0</span>: <span class="math">x<sup>2</sup>e<sup>&minus;1</sup> &le; x<sup>2</sup>e<sup>sin(1/x)</sup> &le; x<sup>2</sup>e</span>. Both bounds approach <span class="math">0</span> as <span class="math">x &rarr; 0</span>, giving <span class="ans-pill">0</span>.<br>
+              <strong>(c)</strong> Using the greatest integer inequality <span class="math">u &minus; 1 &lt; &LeftFloor;u&RightFloor; &le; u</span> for each term <span class="math">k/x</span> (<span class="math">k = 1..15</span>), summing gives <span class="math"><span class="frac"><span class="num">120</span><span class="den">x</span></span> &minus; 15 &lt; &sum; &LeftFloor;k/x&RightFloor; &le; <span class="frac"><span class="num">120</span><span class="den">x</span></span></span> (since <span class="math">1+2+&hellip;+15 = 120</span>). Multiplying by <span class="math">x &gt; 0</span> yields <span class="math">120 &minus; 15x &lt; f(x) &le; 120</span>. As <span class="math">x &rarr; 0<sup>+</sup></span>, both bounds approach <span class="ans-pill">120</span>.
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: LESSONS 3.8.1 & 3.8.2 -->
+        <section id="sec-380" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Section 4 &bull; Lessons 3.8.1 &amp; 3.8.2</span>
+            <h2>Limits of Trigonometric Functions</h2>
+          </div>
+          <p>For any <span class="math">c</span> in the domain of a trigonometric function, limits evaluate by <strong>direct substitution</strong> (e.g., <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> sin x = sin c</span>). At vertical asymptotes (such as <span class="math">tan x</span> at <span class="math">&pi;/2</span> or <span class="math">cot x</span> at <span class="math">0</span>), examine the sign of numerator and denominator on each side (<span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0<sup>+</sup></span></span> cot x = +&infin;</span>, <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;&pi;/2<sup>+</sup></span></span> tan x = &minus;&infin;</span>).</p>
+
+          <div class="theorem-box">
+            <strong class="th-title">Two Fundamental Special Trigonometric Limits (Indeterminate 0/0)</strong>
+            <div class="grid-2" style="margin:0.35rem 0 0;">
+              <div><strong>1. Sine Limit:</strong> <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0</span></span> <span class="frac"><span class="num">sin x</span><span class="den">x</span></span> = 1</span> &nbsp; (and <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">u&rarr;0</span></span> <span class="frac"><span class="num">sin(kx)</span><span class="den">mx</span></span> = <span class="frac"><span class="num">k</span><span class="den">m</span></span></span>)</div>
+              <div><strong>2. Cosine Limit:</strong> <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0</span></span> <span class="frac"><span class="num">1 &minus; cos x</span><span class="den">x</span></span> = 0</span> &nbsp; (and <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0</span></span> <span class="frac"><span class="num">1 &minus; cos(kx)</span><span class="den">x<sup>2</sup></span></span> = <span class="frac"><span class="num">k<sup>2</sup></span><span class="den">2</span></span></span>)</div>
+            </div>
+          </div>
+
+          <figure class="svg-fig">
+            <svg viewBox="0 0 760 190" role="img" aria-label="Special Trigonometric Limits Graph">
+              <rect x="0" y="0" width="760" height="190" fill="#fff"/>
+              <text x="380" y="21" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Behavior of y = (sin x)/x and y = (1 &minus; cos x)/x Around x = 0</text>
+              <line x1="70" y1="125" x2="690" y2="125" stroke="#334155" stroke-width="1.4"/>
+              <line x1="380" y1="30" x2="380" y2="178" stroke="#334155" stroke-width="1.4"/>
+              <!-- y = sin(x)/x -->
+              <path d="M 100 132 Q 210 142, 280 95 Q 335 52, 380 52 Q 425 52, 480 95 Q 550 142, 660 132" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+              <circle cx="380" cy="52" r="5" fill="#fff" stroke="#2563eb" stroke-width="2.5"/>
+              <text x="392" y="48" font-size="10" font-weight="bold" fill="#2563eb">lim (sin x)/x = 1 (hole at x=0)</text>
+              <!-- y = (1 - cos x)/x -->
+              <path d="M 140 162 Q 260 145, 380 125 Q 500 105, 620 88" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="5 3"/>
+              <circle cx="380" cy="125" r="4.5" fill="#fff" stroke="#059669" stroke-width="2.2"/>
+              <text x="485" y="114" font-size="10" font-weight="bold" fill="#047857">lim (1 &minus; cos x)/x = 0</text>
+            </svg>
+            <figcaption><strong>Figure 4 (Lesson 3.8.2):</strong> Both functions have removable holes at <span class="math">x = 0</span>, approaching <span class="math">1</span> and <span class="math">0</span> respectively.</figcaption>
+          </figure>
+
+          <div class="example-card">
+            <div class="ex-q">Worked Example 4 (Exam-Level 0/0 Trig Limits): Evaluate:<br>
+              (a) <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;&pi;/2</span></span> <span class="frac"><span class="num">4 &minus; 4sin x</span><span class="den">3cos<sup>2</sup> x</span></span></span> &nbsp;&nbsp;
+              (b) <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;5</span></span> <span class="frac"><span class="num">2tan(x &minus; 5)</span><span class="den">x<sup>2</sup> &minus; 6x + 5</span></span></span> &nbsp;&nbsp;
+              (c) <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0</span></span> <span class="frac"><span class="num">sin(2x)sin(3x)</span><span class="den">x sin(5x)</span></span></span> &nbsp;&nbsp;
+              (d) <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;&pi;/4</span></span> <span class="frac"><span class="num">cos(2x)</span><span class="den">1 &minus; &radic;2 sin x</span></span></span>
+            </div>
+            <div class="ex-sol">
+              <strong>(a)</strong> Factor numerator and replace <span class="math">cos<sup>2</sup>x = 1 &minus; sin<sup>2</sup>x = (1 &minus; sin x)(1 + sin x)</span>:
+              <span class="math"><span class="frac"><span class="num">4(1 &minus; sin x)</span><span class="den">3(1 &minus; sin x)(1 + sin x)</span></span> = <span class="frac"><span class="num">4</span><span class="den">3(1 + sin(&pi;/2))</span></span> = <span class="frac"><span class="num">4</span><span class="den">6</span></span> = </span> <span class="ans-pill">2/3</span>.<br>
+              <strong>(b)</strong> Factor <span class="math">x<sup>2</sup> &minus; 6x + 5 = (x &minus; 5)(x &minus; 1)</span> and rewrite <span class="math">tan(x &minus; 5) = <span class="frac"><span class="num">sin(x &minus; 5)</span><span class="den">cos(x &minus; 5)</span></span></span>:
+              <span class="math">2 &middot; <span class="frac"><span class="num">sin(x &minus; 5)</span><span class="den">x &minus; 5</span></span> &middot; <span class="frac"><span class="num">1</span><span class="den">cos(x &minus; 5)(x &minus; 1)</span></span> &rarr; 2(1) &middot; <span class="frac"><span class="num">1</span><span class="den">1 &middot; 4</span></span> = </span> <span class="ans-pill">1/2</span>.<br>
+              <strong>(c)</strong> Group into standard sine ratios: <span class="math"><span class="frac"><span class="num">sin(2x)</span><span class="den">x</span></span> &middot; <span class="frac"><span class="num">sin(3x)/x</span><span class="den">sin(5x)/x</span></span> &rarr; 2 &middot; <span class="frac"><span class="num">3</span><span class="den">5</span></span> = </span> <span class="ans-pill">6/5</span>.<br>
+              <strong>(d)</strong> Use <span class="math">cos(2x) = 1 &minus; 2sin<sup>2</sup>x = (1 &minus; &radic;2 sin x)(1 + &radic;2 sin x)</span>. Cancel <span class="math">(1 &minus; &radic;2 sin x)</span> and plug in <span class="math">x = &pi;/4</span>: <span class="math">1 + &radic;2(&radic;2/2) = 1 + 1 = </span> <span class="ans-pill">2</span>.
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: LESSON 4.1 -->
+        <section id="sec-410" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Section 5 &bull; Lesson 4.1</span>
+            <h2>Continuity of a Function at a Number</h2>
+          </div>
+          <div class="theorem-box">
+            <strong class="th-title">Three-Condition Checklist for Continuity at <span class="math">x = c</span></strong>
+            A function <span class="math">f</span> is <strong>continuous at <span class="math">x = c</span></strong> if and only if ALL three conditions hold:
+            <ol style="margin:0.35rem 0 0;">
+              <li><strong><span class="math">f(c)</span> is defined</strong> (<span class="math">c</span> is in the domain of <span class="math">f</span>).</li>
+              <li><strong><span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> f(x)</span> exists</strong> (meaning <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c<sup>&minus;</sup></span></span> f(x) = <span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c<sup>+</sup></span></span> f(x)</span> and is finite).</li>
+              <li><strong><span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> f(x) = f(c)</span></strong> (the limit equals the actual function value).</li>
+            </ol>
+          </div>
+          <p><strong>Key Remarks:</strong> Every polynomial function is continuous for all <span class="math">x &isin; &#x211D;</span>. Every rational function <span class="math">P(x)/Q(x)</span> is continuous everywhere except where <span class="math">Q(x) = 0</span>.</p>
+
+          <div class="example-card">
+            <div class="ex-q">Worked Example 5 (Piecewise Continuity Parameter): Find the value of <span class="math">m</span> so that <span class="math">g(x)</span> is continuous at <span class="math">x = 4</span>, where <span class="math">g(x) = mx + 3</span> for <span class="math">x &le; 4</span> and <span class="math">g(x) = x<sup>2</sup> &minus; m</span> for <span class="math">x &gt; 4</span>.</div>
+            <div class="ex-sol">
+              1. <span class="math">g(4) = 4m + 3</span>.<br>
+              2. Left-hand limit: <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;4<sup>&minus;</sup></span></span> (mx + 3) = 4m + 3</span>. Right-hand limit: <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;4<sup>+</sup></span></span> (x<sup>2</sup> &minus; m) = 16 &minus; m</span>.<br>
+              3. Set left limit = right limit: <span class="math">4m + 3 = 16 &minus; m &rArr; 5m = 13 &rArr; m = </span> <span class="ans-pill">13/5</span>.
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: LESSONS 4.2.1 & 4.2.2 -->
+        <section id="sec-420" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Section 6 &bull; Lessons 4.2.1 &amp; 4.2.2</span>
+            <h2>Types of Discontinuity &amp; Redefining Functions</h2>
+          </div>
+          <div class="grid-3">
+            <div class="mini-box" style="border-top:4px solid var(--indigo-600);">
+              <h4>1. Removable Discontinuity</h4>
+              <p style="margin:0;font-size:0.84rem;"><strong><span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> f(x) = L</span> EXISTS (finite)</strong>, but either <span class="math">f(c)</span> is undefined (open hole) or <span class="math">f(c) &ne; L</span> (displaced dot). Can be "repaired" by defining <span class="math">F(c) = L</span>.</p>
+            </div>
+            <div class="mini-box" style="border-top:4px solid var(--amber-600);">
+              <h4>2. Jump Essential Discontinuity</h4>
+              <p style="margin:0;font-size:0.84rem;"><strong><span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> f(x)</span> DNE</strong> because both one-sided limits are finite but unequal: <span class="math">L<sup>&minus;</sup> &ne; L<sup>+</sup></span> (e.g., <span class="math">&LeftFloor;x&RightFloor;</span> or <span class="math">|x&minus;1|/(x&minus;1)</span>). Cannot be removed.</p>
+            </div>
+            <div class="mini-box" style="border-top:4px solid var(--rose-600);">
+              <h4>3. Infinite Essential Discontinuity</h4>
+              <p style="margin:0;font-size:0.84rem;"><strong><span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> f(x)</span> DNE</strong> because at least one one-sided limit is <span class="math">+&infin;</span> or <span class="math">&minus;&infin;</span> (vertical asymptote, e.g., <span class="math">1/(x&minus;2)</span>). Cannot be removed.</p>
+            </div>
+          </div>
+
+          <figure class="svg-fig">
+            <svg viewBox="0 0 760 190" role="img" aria-label="Three Types of Discontinuity Diagram">
+              <rect x="0" y="0" width="760" height="190" fill="#fff"/>
+              <!-- 1. Removable -->
+              <rect x="10" y="10" width="236" height="170" rx="8" fill="#f8fafc" stroke="#2563eb"/>
+              <text x="128" y="29" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">1. Removable (Hole)</text>
+              <line x1="30" y1="145" x2="225" y2="145" stroke="#475569"/>
+              <line x1="60" y1="40" x2="60" y2="165" stroke="#475569"/>
+              <line x1="40" y1="130" x2="210" y2="55" stroke="#2563eb" stroke-width="2.5"/>
+              <circle cx="130" cy="90" r="5" fill="#fff" stroke="#2563eb" stroke-width="2.4"/>
+              <circle cx="130" cy="52" r="4" fill="#dc2626"/>
+              <text x="128" y="168" font-size="9.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle">lim f(x) = L exists; f(c) &ne; L</text>
+
+              <!-- 2. Jump -->
+              <rect x="262" y="10" width="236" height="170" rx="8" fill="#f8fafc" stroke="#d97706"/>
+              <text x="380" y="29" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">2. Jump Essential</text>
+              <line x1="282" y1="145" x2="477" y2="145" stroke="#475569"/>
+              <line x1="312" y1="40" x2="312" y2="165" stroke="#475569"/>
+              <line x1="292" y1="120" x2="380" y2="108" stroke="#d97706" stroke-width="2.5"/>
+              <circle cx="380" cy="108" r="4.5" fill="#d97706"/>
+              <line x1="380" y1="65" x2="465" y2="52" stroke="#d97706" stroke-width="2.5"/>
+              <circle cx="380" cy="65" r="4.5" fill="#fff" stroke="#d97706" stroke-width="2.2"/>
+              <text x="380" y="168" font-size="9.5" font-weight="bold" fill="#b45309" text-anchor="middle">L&#x207B; &ne; L&#x207A; (both finite)</text>
+
+              <!-- 3. Infinite -->
+              <rect x="514" y="10" width="236" height="170" rx="8" fill="#f8fafc" stroke="#dc2626"/>
+              <text x="632" y="29" font-size="11" font-weight="bold" fill="#be123c" text-anchor="middle">3. Infinite Essential (VA)</text>
+              <line x1="534" y1="110" x2="730" y2="110" stroke="#475569"/>
+              <line x1="632" y1="40" x2="632" y2="152" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <path d="M 540 116 Q 618 118, 626 150" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+              <path d="M 638 44 Q 646 98, 722 104" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+              <text x="632" y="168" font-size="9.5" font-weight="bold" fill="#be123c" text-anchor="middle">At least one one-sided lim = &plusmn;&infin;</text>
+            </svg>
+            <figcaption><strong>Figure 5 (Lesson 4.2.1):</strong> Visual classification of Removable, Jump Essential, and Infinite Essential discontinuities.</figcaption>
+          </figure>
+        </section>
+
+        <!-- SECTION 7: LESSONS 4.3.1 & 4.3.2 -->
+        <section id="sec-430" class="pdf-section">
+          <div class="sec-head">
+            <span class="sec-tag">Section 7 &bull; Lessons 4.3.1 &amp; 4.3.2</span>
+            <h2>Continuity on an Interval &amp; Properties of Continuity</h2>
+          </div>
+          <ul>
+            <li><strong>Open Interval <span class="math">(a, b)</span>:</strong> Continuous at every interior number <span class="math">c &isin; (a, b)</span>.</li>
+            <li><strong>Closed Interval <span class="math">[a, b]</span>:</strong> Continuous on <span class="math">(a, b)</span>, <strong>right-continuous at <span class="math">a</span></strong> (<span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;a<sup>+</sup></span></span> f(x) = f(a)</span>), and <strong>left-continuous at <span class="math">b</span></strong> (<span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;b<sup>&minus;</sup></span></span> f(x) = f(b)</span>).</li>
+            <li><strong>Theorem 4.3.7 (Combinations):</strong> If <span class="math">f</span> and <span class="math">g</span> are continuous on an interval <span class="math">I</span>, then <span class="math">kf</span>, <span class="math">f &plusmn; g</span>, and <span class="math">f &middot; g</span> are continuous on <span class="math">I</span>, and <span class="math">f/g</span> is continuous on <span class="math">I</span> except where <span class="math">g(x) = 0</span>.</li>
+            <li><strong>Domain-to-Interval Rules:</strong> Even radicals <span class="math"><sup>2n</sup>&radic;<span class="sqrt-rad">u(x)</span></span> require <span class="math">u(x) &ge; 0</span>; odd radicals allow all <span class="math">&#x211D;</span>; logarithms <span class="math">log<sub>b</sub>(u(x))</span> require <span class="math">u(x) &gt; 0</span>; denominators require <span class="math">Q(x) &ne; 0</span>.</li>
+          </ul>
+
+          <figure class="svg-fig">
+            <svg viewBox="0 0 760 150" role="img" aria-label="Interval Continuity Endpoints Diagram">
+              <rect x="0" y="0" width="760" height="150" fill="#fff"/>
+              <rect x="12" y="12" width="356" height="126" rx="8" fill="#ecfdf5" stroke="#059669"/>
+              <text x="190" y="32" font-size="11" font-weight="bold" fill="#047857" text-anchor="middle">Closed Interval [a, b] (e.g., f(x) = &radic;(9 &minus; x&sup2;) on [&minus;3, 3])</text>
+              <line x1="70" y1="82" x2="310" y2="82" stroke="#059669" stroke-width="4"/>
+              <circle cx="70" cy="82" r="6" fill="#059669"/>
+              <circle cx="310" cy="82" r="6" fill="#059669"/>
+              <text x="70" y="104" font-size="9.5" font-weight="bold" fill="#047857" text-anchor="middle">a (Right-cont.)</text>
+              <text x="310" y="104" font-size="9.5" font-weight="bold" fill="#047857" text-anchor="middle">b (Left-cont.)</text>
+              <text x="190" y="65" font-size="9.5" fill="#065f46" text-anchor="middle">Continuous on (a, b) + both endpoints included</text>
+
+              <rect x="392" y="12" width="356" height="126" rx="8" fill="#fffbeb" stroke="#d97706"/>
+              <text x="570" y="32" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">Half-Open Interval [a, b) (e.g., &radic;x / (x &minus; 4) on [0, 4) &cup; (4, &infin;))</text>
+              <line x1="450" y1="82" x2="690" y2="82" stroke="#d97706" stroke-width="4"/>
+              <circle cx="450" cy="82" r="6" fill="#d97706"/>
+              <circle cx="690" cy="82" r="6" fill="#fff" stroke="#d97706" stroke-width="2.5"/>
+              <text x="450" y="104" font-size="9.5" font-weight="bold" fill="#b45309" text-anchor="middle">a (Included)</text>
+              <text x="690" y="104" font-size="9.5" font-weight="bold" fill="#b45309" text-anchor="middle">b (Excluded VA/Hole)</text>
+              <text x="570" y="65" font-size="9.5" fill="#92400e" text-anchor="middle">Right-continuous at a; open at b</text>
+            </svg>
+            <figcaption><strong>Figure 6 (Lesson 4.3.1):</strong> Endpoint continuity requirements distinguishing closed intervals <span class="math">[a, b]</span> from half-open intervals <span class="math">[a, b)</span>.</figcaption>
+          </figure>
+        </section>
+
+        <!-- SECTION 8: CURATED ONLINE PRACTICE RESOURCES -->
+        <section id="sec-res" class="pdf-section" style="margin-bottom:0;">
+          <div class="sec-head">
+            <span class="sec-tag">Section 8 &bull; Additional Practice</span>
+            <h2>Curated Online Practice Resources</h2>
+          </div>
+          <div class="theorem-box" style="background:var(--amber-50);border-color:var(--amber-100);border-left-color:var(--amber-600);">
+            <strong class="th-title" style="color:var(--amber-700);">Study Disclaimer:</strong>
+            Some items in these external worksheets are not identical to the exact examples given in class, but complete step-by-step solutions are provided on each page so you can study and practice effectively.
+          </div>
+          <div class="resource-grid">
+            <a class="res-link" href="https://www.mathdoubts.com/trigonometric-limits-problems-and-solutions/" target="_blank" rel="noopener noreferrer">
+              <strong>1. Limits of Trigonometric Functions (MathDoubts) &nearr;</strong>
+              <span>mathdoubts.com/trigonometric-limits-problems-and-solutions</span>
+            </a>
+            <a class="res-link" href="https://www.mathdoubts.com/exponential-limits-problems-and-solutions/" target="_blank" rel="noopener noreferrer">
+              <strong>2. Limits of Exponential Functions (MathDoubts) &nearr;</strong>
+              <span>mathdoubts.com/exponential-limits-problems-and-solutions</span>
+            </a>
+            <a class="res-link" href="https://www.mathdoubts.com/logarithmic-limits-problems-and-solutions/" target="_blank" rel="noopener noreferrer">
+              <strong>3. Limits of Logarithmic Functions (MathDoubts) &nearr;</strong>
+              <span>mathdoubts.com/logarithmic-limits-problems-and-solutions</span>
+            </a>
+            <a class="res-link" href="https://edia.app/worksheets/calculus/limits/squeeze_theorem_limits" target="_blank" rel="noopener noreferrer">
+              <strong>4. Squeeze Theorem Limits Worksheet (Edia) &nearr;</strong>
+              <span>edia.app/worksheets/calculus/limits/squeeze_theorem_limits</span>
+            </a>
+            <a class="res-link" href="https://tutorial.math.lamar.edu/problems/calci/continuity.aspx" target="_blank" rel="noopener noreferrer">
+              <strong>5. Continuity of a Function at a Number (Paul's Online Notes) &nearr;</strong>
+              <span>tutorial.math.lamar.edu/problems/calci/continuity.aspx</span>
+            </a>
+            <a class="res-link" href="https://edia.app/worksheets/calculus/limits/continuity_over_interval_given_function" target="_blank" rel="noopener noreferrer">
+              <strong>6. Continuity of a Function on an Interval (Edia) &nearr;</strong>
+              <span>edia.app/worksheets/calculus/limits/continuity_over_interval_given_function</span>
+            </a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB 2: FORMULA BANK & INTERACTIVE UNIT CIRCLE                       -->
+  <!-- =================================================================== -->
+  <section id="panel-formulas" class="tab-panel">
+    <div class="header-banner">
+      <div>
+        <span class="badge emerald">Interactive Memorization Hub</span>
+        <h2 style="margin:0.25rem 0 0.25rem;font-size:1.3rem;color:var(--navy-900);">Unit Circle Explorer, Identities &amp; Exam Algorithms</h2>
+        <p style="margin:0;font-size:0.85rem;color:var(--slate-600);">Click any of the 16 standard angles on the Unit Circle to inspect exact <span class="math">(cos &theta;, sin &theta;)</span> coordinates and all 6 trig values.</p>
+      </div>
+    </div>
+
+    <!-- Sub-section A: Interactive Unit Circle -->
+    <div class="uc-layout">
+      <div class="uc-svg-wrap">
+        <svg id="unit-circle-svg" viewBox="-260 -260 520 520" role="img" aria-label="Interactive Unit Circle"></svg>
+      </div>
+
+      <div class="uc-inspector">
+        <div>
+          <span class="badge" id="uc-quad-badge">Quadrant I &bull; All Positive</span>
+          <h3 id="uc-angle-title" style="margin:0.35rem 0 0.2rem;font-size:1.35rem;color:var(--navy-900);">&theta; = 0 rad (0&deg;)</h3>
+          <p id="uc-coord-text" style="margin:0;font-size:0.95rem;font-weight:700;color:var(--indigo-600);">Point (cos &theta;, sin &theta;) = (1, 0)</p>
+        </div>
+
+        <div class="trig-val-grid">
+          <div class="trig-cell"><div class="t-fn">sin(&theta;) = y</div><div class="t-v" id="uc-sin">0</div></div>
+          <div class="trig-cell"><div class="t-fn">cos(&theta;) = x</div><div class="t-v" id="uc-cos">1</div></div>
+          <div class="trig-cell"><div class="t-fn">tan(&theta;) = y / x</div><div class="t-v" id="uc-tan">0</div></div>
+          <div class="trig-cell"><div class="t-fn">csc(&theta;) = 1 / y</div><div class="t-v" id="uc-csc">undefined</div></div>
+          <div class="trig-cell"><div class="t-fn">sec(&theta;) = 1 / x</div><div class="t-v" id="uc-sec">1</div></div>
+          <div class="trig-cell"><div class="t-fn">cot(&theta;) = x / y</div><div class="t-v" id="uc-cot">undefined</div></div>
+        </div>
+
+        <div>
+          <span class="f-lbl">ASTC Sign Mnemonic ("All Students Take Calculus")</span>
+          <div class="astc-bar">
+            <div class="astc-card"><strong>QI: All (+)</strong>sin, cos, tan &gt; 0</div>
+            <div class="astc-card"><strong>QII: Sin (+)</strong>sin, csc &gt; 0</div>
+            <div class="astc-card"><strong>QIII: Tan (+)</strong>tan, cot &gt; 0</div>
+            <div class="astc-card"><strong>QIV: Cos (+)</strong>cos, sec &gt; 0</div>
+          </div>
+        </div>
+
+        <div class="theorem-box" style="margin:0;">
+          <strong class="th-title">Quick Finger / Reference Angle Trick:</strong>
+          For <span class="math">0, &pi;/6, &pi;/4, &pi;/3, &pi;/2</span>, sine values follow <span class="math">&radic;0/2, &radic;1/2, &radic;2/2, &radic;3/2, &radic;4/2</span>, and cosine reverses the sequence!
+        </div>
+      </div>
+    </div>
+
+    <!-- Complete Special Angles Reference Table -->
+    <div class="card" style="margin-bottom:1.5rem;">
+      <h3 style="margin:0 0 0.7rem;font-size:1.02rem;color:var(--navy-900);">Complete Special Angles Reference Table (0&deg; to 360&deg;)</h3>
+      <div class="table-wrap" style="margin:0;">
+        <table class="study-table" id="uc-ref-table">
+          <thead>
+            <tr><th>Degrees</th><th>Radians</th><th>Quad</th><th>cos(&theta;)</th><th>sin(&theta;)</th><th>tan(&theta;)</th><th>csc(&theta;)</th><th>sec(&theta;)</th><th>cot(&theta;)</th></tr>
+          </thead>
+          <tbody id="uc-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Sub-section B: Must-Memorize Identities & Formula Bank -->
+    <h2 style="margin:0 0 0.85rem;font-size:1.22rem;color:var(--navy-900);">Must-Memorize Identities &amp; Calculus Formula Bank</h2>
+    <div class="formula-grid">
+      <div class="f-card">
+        <h3>1. Reciprocal &amp; Quotient Identities</h3>
+        <ul class="f-list math">
+          <li>tan &theta; = <span class="frac"><span class="num">sin &theta;</span><span class="den">cos &theta;</span></span> &nbsp;&bull;&nbsp; cot &theta; = <span class="frac"><span class="num">cos &theta;</span><span class="den">sin &theta;</span></span> = <span class="frac"><span class="num">1</span><span class="den">tan &theta;</span></span></li>
+          <li>csc &theta; = <span class="frac"><span class="num">1</span><span class="den">sin &theta;</span></span> &nbsp;&bull;&nbsp; sec &theta; = <span class="frac"><span class="num">1</span><span class="den">cos &theta;</span></span></li>
+        </ul>
+      </div>
+
+      <div class="f-card">
+        <h3>2. Pythagorean Identities (Crucial for 0/0 Factoring)</h3>
+        <ul class="f-list math">
+          <li>sin<sup>2</sup>&theta; + cos<sup>2</sup>&theta; = 1 &nbsp;&rArr;&nbsp; 1 &minus; cos<sup>2</sup>&theta; = sin<sup>2</sup>&theta;, &nbsp; 1 &minus; sin<sup>2</sup>&theta; = cos<sup>2</sup>&theta;</li>
+          <li>1 + tan<sup>2</sup>&theta; = sec<sup>2</sup>&theta; &nbsp;&rArr;&nbsp; sec<sup>2</sup>&theta; &minus; 1 = tan<sup>2</sup>&theta;</li>
+          <li>1 + cot<sup>2</sup>&theta; = csc<sup>2</sup>&theta; &nbsp;&rArr;&nbsp; csc<sup>2</sup>&theta; &minus; 1 = cot<sup>2</sup>&theta;</li>
+        </ul>
+      </div>
+
+      <div class="f-card">
+        <h3>3. Double-Angle &amp; Half-Angle Identities</h3>
+        <ul class="f-list math">
+          <li>sin(2&theta;) = 2 sin &theta; cos &theta;</li>
+          <li>cos(2&theta;) = cos<sup>2</sup>&theta; &minus; sin<sup>2</sup>&theta; = 1 &minus; 2sin<sup>2</sup>&theta; = 2cos<sup>2</sup>&theta; &minus; 1</li>
+          <li>tan(2&theta;) = <span class="frac"><span class="num">2 tan &theta;</span><span class="den">1 &minus; tan<sup>2</sup>&theta;</span></span></li>
+          <li>sin<sup>2</sup>&theta; = <span class="frac"><span class="num">1 &minus; cos(2&theta;)</span><span class="den">2</span></span> &nbsp;&bull;&nbsp; cos<sup>2</sup>&theta; = <span class="frac"><span class="num">1 + cos(2&theta;)</span><span class="den">2</span></span></li>
+        </ul>
+      </div>
+
+      <div class="f-card">
+        <h3>4. Even/Odd, Co-Function &amp; Sum/Difference</h3>
+        <ul class="f-list math">
+          <li><strong>Even:</strong> cos(&minus;&theta;) = cos &theta;, &nbsp; sec(&minus;&theta;) = sec &theta;</li>
+          <li><strong>Odd:</strong> sin(&minus;&theta;) = &minus;sin &theta;, &nbsp; tan(&minus;&theta;) = &minus;tan &theta;</li>
+          <li><strong>Co-function:</strong> sin(<span class="frac"><span class="num">&pi;</span><span class="den">2</span></span> &minus; &theta;) = cos &theta;, &nbsp; tan(<span class="frac"><span class="num">&pi;</span><span class="den">2</span></span> &minus; &theta;) = cot &theta;</li>
+          <li>sin(A &plusmn; B) = sin A cos B &plusmn; cos A sin B</li>
+          <li>cos(A &plusmn; B) = cos A cos B &#x2213; sin A sin B</li>
+        </ul>
+      </div>
+
+      <div class="f-card">
+        <h3>5. Special Trigonometric Limit Shortcuts</h3>
+        <ul class="f-list math">
+          <li><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0</span></span> <span class="frac"><span class="num">sin x</span><span class="den">x</span></span> = 1 &nbsp;&bull;&nbsp; <span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0</span></span> <span class="frac"><span class="num">tan x</span><span class="den">x</span></span> = 1</li>
+          <li><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0</span></span> <span class="frac"><span class="num">sin(kx)</span><span class="den">mx</span></span> = <span class="frac"><span class="num">k</span><span class="den">m</span></span> &nbsp;&bull;&nbsp; <span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0</span></span> <span class="frac"><span class="num">sin(kx)</span><span class="den">sin(mx)</span></span> = <span class="frac"><span class="num">k</span><span class="den">m</span></span></li>
+          <li><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0</span></span> <span class="frac"><span class="num">1 &minus; cos(kx)</span><span class="den">x</span></span> = 0 &nbsp;&bull;&nbsp; <span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;0</span></span> <span class="frac"><span class="num">1 &minus; cos(kx)</span><span class="den">x<sup>2</sup></span></span> = <span class="frac"><span class="num">k<sup>2</sup></span><span class="den">2</span></span></li>
+        </ul>
+      </div>
+
+      <div class="f-card">
+        <h3>6. Exponential &amp; Logarithmic Rules</h3>
+        <ul class="f-list math">
+          <li><strong>b &gt; 1:</strong> b<sup>&minus;&infin;</sup> &rarr; 0, &nbsp; b<sup>+&infin;</sup> &rarr; +&infin;, &nbsp; log<sub>b</sub>(0<sup>+</sup>) &rarr; &minus;&infin;, &nbsp; log<sub>b</sub>(+&infin;) &rarr; +&infin;</li>
+          <li><strong>0 &lt; b &lt; 1:</strong> b<sup>&minus;&infin;</sup> &rarr; +&infin;, &nbsp; b<sup>+&infin;</sup> &rarr; 0, &nbsp; log<sub>b</sub>(0<sup>+</sup>) &rarr; +&infin;, &nbsp; log<sub>b</sub>(+&infin;) &rarr; &minus;&infin;</li>
+          <li>log<sub>b</sub>(MN) = log<sub>b</sub> M + log<sub>b</sub> N &nbsp;&bull;&nbsp; log<sub>b</sub>(M/N) = log<sub>b</sub> M &minus; log<sub>b</sub> N</li>
+          <li>log<sub>b</sub>(M<sup>p</sup>) = p log<sub>b</sub> M &nbsp;&bull;&nbsp; e<sup>ln u</sup> = u &nbsp;&bull;&nbsp; ln(e<sup>u</sup>) = u</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Sub-section C: 5 Exam Solving Algorithms -->
+    <h2 style="margin:0 0 0.85rem;font-size:1.22rem;color:var(--navy-900);">5 Step-by-Step Exam Solving Algorithms</h2>
+
+    <div class="algo-card">
+      <span class="badge">Algorithm 1</span>
+      <h3>Solving 0/0 Trigonometric Limits</h3>
+      <ol class="algo-steps">
+        <li><strong>Test Direct Substitution First:</strong> Always plug in <span class="math">x = c</span>. If the denominator is non-zero, stop&mdash;that value is your answer!</li>
+        <li><strong>Convert to Sine &amp; Cosine:</strong> If you get <span class="math">0/0</span>, rewrite <span class="math">tan, cot, sec, csc</span> in terms of <span class="math">sin</span> and <span class="math">cos</span>.</li>
+        <li><strong>Apply Identities or Conjugates:</strong> Use <span class="math">1 &minus; cos<sup>2</sup>x = sin<sup>2</sup>x</span>, double-angle formulas (<span class="math">sin 2x = 2sin x cos x</span>), or multiply <span class="math">(1 &minus; cos x)</span> by its conjugate <span class="math">(1 + cos x)</span>.</li>
+        <li><strong>Shift Variables if <span class="math">x &rarr; c &ne; 0</span>:</strong> Let <span class="math">u = x &minus; c</span> so that as <span class="math">x &rarr; c</span>, <span class="math">u &rarr; 0</span>, then isolate <span class="math">(sin u)/u &rarr; 1</span>.</li>
+      </ol>
+      <div class="trap-box"><strong>Exam Trap:</strong> <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;&infin;</span></span> <span class="frac"><span class="num">sin x</span><span class="den">x</span></span></span> is <strong>0</strong> (by Squeeze Theorem), NOT 1! The <span class="math">(sin x)/x = 1</span> rule applies ONLY when the angle approaches <strong>0</strong>.</div>
+    </div>
+
+    <div class="algo-card">
+      <span class="badge">Algorithm 2</span>
+      <h3>Solving Exponential &amp; Logarithmic Limits (<span class="math">x &rarr; &plusmn;&infin;</span> or <span class="math">c<sup>&plusmn;</sup></span>)</h3>
+      <ol class="algo-steps">
+        <li><strong>Evaluate the Inner Exponent or Argument First:</strong> Let <span class="math">u = g(x)</span> and determine whether <span class="math">u</span> approaches a finite number <span class="math">L</span>, <span class="math">0<sup>+</sup></span>, <span class="math">+&infin;</span>, or <span class="math">&minus;&infin;</span>.</li>
+        <li><strong>Check the Base <span class="math">b</span>:</strong> Immediately classify whether <span class="math">b &gt; 1</span> (growth) or <span class="math">0 &lt; b &lt; 1</span> (decay).</li>
+        <li><strong>Resolve <span class="math">&infin;/&infin;</span> Rational Exponentials:</strong> Divide every term in the numerator and denominator by the fastest-growing exponential term (e.g., <span class="math">e<sup>x</sup></span> as <span class="math">x &rarr; +&infin;</span>, or <span class="math">e<sup>&minus;x</sup></span> as <span class="math">x &rarr; &minus;&infin;</span>).</li>
+      </ol>
+      <div class="trap-box"><strong>Exam Trap:</strong> Check one-sided limits carefully! For <span class="math">e<sup>1/x</sup></span>, <span class="math">x &rarr; 0<sup>+</sup></span> gives <span class="math">e<sup>+&infin;</sup> = +&infin;</span>, whereas <span class="math">x &rarr; 0<sup>&minus;</sup></span> gives <span class="math">e<sup>&minus;&infin;</sup> = 0</span>.</div>
+    </div>
+
+    <div class="algo-card">
+      <span class="badge">Algorithm 3</span>
+      <h3>Constructing Squeeze Theorem Inequalities</h3>
+      <ol class="algo-steps">
+        <li><strong>Identify the Bounded Oscillating or Floor Piece:</strong> Start with <span class="math">&minus;1 &le; sin(&theta;) &le; 1</span>, <span class="math">&minus;1 &le; cos(&theta;) &le; 1</span>, or <span class="math">u &minus; 1 &lt; &LeftFloor;u&RightFloor; &le; u</span>.</li>
+        <li><strong>Build the Target Function Step-by-Step:</strong> Apply algebraic operations to all three parts of the inequality. <em>Flip inequality signs if multiplying/dividing by a negative expression!</em></li>
+        <li><strong>Take Limits of Both Outer Bounds:</strong> Show that <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> f(x) = L</span> and <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> h(x) = L</span>, then cite the Squeeze Theorem to conclude <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> g(x) = L</span>.</li>
+      </ol>
+      <div class="trap-box"><strong>Exam Trap:</strong> When multiplying <span class="math">&minus;1 &le; sin(1/x) &le; 1</span> by <span class="math">x</span> (odd power) as <span class="math">x &rarr; 0</span>, split into <span class="math">x &gt; 0</span> and <span class="math">x &lt; 0</span> (or use <span class="math">&minus;|x| &le; x sin(1/x) &le; |x|</span>) because <span class="math">x</span> changes sign!</div>
+    </div>
+
+    <div class="algo-card">
+      <span class="badge">Algorithm 4</span>
+      <h3>Proving Continuity at <span class="math">x = c</span> &amp; Redefining Removable Discontinuities</h3>
+      <ol class="algo-steps">
+        <li><strong>Check Condition 1:</strong> Compute <span class="math">f(c)</span>. If undefined (division by 0, negative under even root, non-positive log), <span class="math">f</span> is discontinuous at <span class="math">c</span>.</li>
+        <li><strong>Check Condition 2:</strong> Compute <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c<sup>&minus;</sup></span></span> f(x)</span> and <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c<sup>+</sup></span></span> f(x)</span>. If unequal or infinite, it is an <strong>Essential Discontinuity</strong> (Jump if finite unequal; Infinite if <span class="math">&plusmn;&infin;</span>).</li>
+        <li><strong>Check Condition 3:</strong> If <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;c</span></span> f(x) = L</span> exists (finite) but <span class="math">f(c)</span> is undefined or <span class="math">f(c) &ne; L</span>, it is a <strong>Removable Discontinuity</strong>. Redefine <span class="math">F(x) = f(x)</span> for <span class="math">x &ne; c</span> and <span class="math">F(c) = L</span>.</li>
+      </ol>
+      <div class="trap-box"><strong>Exam Trap:</strong> Never say a function is continuous if <span class="math">f(c)</span> is undefined, even if factoring cancels the zero in the denominator!</div>
+    </div>
+
+    <div class="algo-card">
+      <span class="badge">Algorithm 5</span>
+      <h3>Determining Continuity on an Interval</h3>
+      <ol class="algo-steps">
+        <li><strong>Find All Domain Restrictions:</strong> Set denominators <span class="math">&ne; 0</span>, even radicands <span class="math">&ge; 0</span>, and log arguments <span class="math">&gt; 0</span>.</li>
+        <li><strong>Check Piecewise Junctions:</strong> For piecewise functions, test all three continuity conditions at every boundary point separating sub-intervals.</li>
+        <li><strong>Verify Endpoint One-Sided Limits:</strong> Only include a closed bracket <span class="math">[a</span> if <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;a<sup>+</sup></span></span> f(x) = f(a)</span>, and <span class="math">b]</span> if <span class="math"><span class="lim"><span class="lim-op">lim</span><span class="lim-sub">x&rarr;b<sup>&minus;</sup></span></span> f(x) = f(b)</span>.</li>
+      </ol>
+      <div class="trap-box"><strong>Exam Trap:</strong> Vertical asymptotes and open holes NEVER get closed brackets—always write open parentheses <span class="math">(</span> or <span class="math">)</span> around points of discontinuity!</div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB 3: EXAM (REPEATABLE 100-POINT MOCK EXAM)                        -->
+  <!-- =================================================================== -->
+  <section id="panel-exam" class="tab-panel">
+    <div class="header-banner">
+      <div>
+        <span class="badge">Repeatable 100-Point Mock Exam &bull; 72 Randomized Items</span>
+        <h2 style="margin:0.25rem 0 0.25rem;font-size:1.3rem;color:var(--navy-900);">Math 5 Differential Calculus Full Examination</h2>
+        <p style="margin:0;font-size:0.85rem;color:var(--slate-600);">Draws freshly from a <strong>104-question bank</strong>: 30 MC (30 pts) + 20 ID (20 pts) + 15 Odd One Out (15 pts) + 7 Short Response (35 pts) = <strong>100 Points</strong>.</p>
+      </div>
+      <div class="row">
+        <select id="exam-timer-select" class="select-in" aria-label="Exam Timer">
+          <option value="0">Timer: Off</option>
+          <option value="60">60 Minutes</option>
+          <option value="90">90 Minutes</option>
+        </select>
+        <button type="button" id="btn-new-exam" class="btn btn-primary">Generate New 100-Pt Exam</button>
+      </div>
+    </div>
+
+    <div class="sticky-progress">
+      <div class="row" style="justify-content:space-between;">
+        <div class="row">
+          <span id="exam-progress-text" style="font-size:0.84rem;font-weight:800;color:var(--navy-900);">0 / 72 answered</span>
+          <span id="exam-attempt-lbl" style="font-size:0.82rem;font-weight:700;color:var(--indigo-600);">Attempt #1</span>
+          <span id="exam-timer-disp" class="timer-pill hidden">60:00</span>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-outline btn-sm" data-jump="exam-p1">Part I (MC)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-jump="exam-p2">Part II (ID)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-jump="exam-p3">Part III (Odd)</button>
+          <button type="button" class="btn btn-outline btn-sm" data-jump="exam-p4">Part IV (SR)</button>
+        </div>
+      </div>
+      <div class="progress-track"><div id="exam-progress-fill" class="progress-fill"></div></div>
+    </div>
+
+    <div id="exam-results" class="results-box hidden">
+      <div class="row" style="justify-content:space-between;border-bottom:1px solid var(--slate-200);padding-bottom:0.9rem;">
+        <div>
+          <span class="badge">Exam Score Report</span>
+          <h3 style="margin:0.2rem 0;font-size:1.5rem;color:var(--navy-900);">
+            Total Score: <span id="ex-total" style="color:var(--indigo-600);">0 / 100</span>
+            (<span id="ex-pct">0%</span> &mdash; <span id="ex-grade">F</span>)
+          </h3>
+          <p style="margin:0;font-size:0.8rem;color:var(--slate-600);">Adjust Part IV rubric self-scores (0&ndash;5 pts) or Part II equivalent-answer overrides to update your live score.</p>
+        </div>
+        <button type="button" id="btn-retake-exam" class="btn btn-dark">Generate New 100-Pt Exam</button>
+      </div>
+      <div class="score-grid-4">
+        <div class="score-tile"><div class="lbl">Part I: Multiple Choice</div><div id="ex-mc" class="val">0 / 30</div></div>
+        <div class="score-tile"><div class="lbl">Part II: Identification</div><div id="ex-id" class="val">0 / 20</div></div>
+        <div class="score-tile"><div class="lbl">Part III: Odd One Out</div><div id="ex-odd" class="val">0 / 15</div></div>
+        <div class="score-tile"><div class="lbl">Part IV: Short Response</div><div id="ex-sr" class="val">0 / 35</div></div>
+      </div>
+      <h4 style="margin:0;font-size:0.9rem;color:var(--navy-900);">Topic-by-Topic Mastery Breakdown</h4>
+      <div id="ex-mastery" class="mastery-grid"></div>
+    </div>
+
+    <div id="exam-mount"></div>
+
+    <div id="exam-submit-bar" class="card row" style="justify-content:space-between;">
+      <p style="margin:0;font-size:0.87rem;color:var(--slate-600);">Ready to grade your 100-point exam? Parts I&ndash;III auto-grade immediately and Part IV unlocks step-by-step solutions.</p>
+      <button type="button" id="btn-submit-exam" class="btn btn-emerald" style="padding:0.7rem 1.5rem;">Submit &amp; Grade Exam</button>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- TAB 4: QUIZ (CUSTOMIZABLE QUICK DRILL)                              -->
+  <!-- =================================================================== -->
+  <section id="panel-quiz" class="tab-panel">
+    <div class="header-banner">
+      <div>
+        <span class="badge amber">Customizable Quick Quiz &bull; 104-Item Bank</span>
+        <h2 style="margin:0.25rem 0 0.25rem;font-size:1.3rem;color:var(--navy-900);">Rapid Practice Drill</h2>
+        <p style="margin:0;font-size:0.85rem;color:var(--slate-600);">Pick question formats, filter by any Math 5 topic, choose length, and practice repeatedly.</p>
+      </div>
+      <button type="button" id="btn-new-quiz" class="btn btn-amber">Start / New Quiz</button>
+    </div>
+
+    <div class="quiz-filters">
+      <div>
+        <span class="f-lbl">1. Question Types</span>
+        <div class="chk-grid">
+          <label><input type="checkbox" id="qf-mc" checked> Multiple Choice</label>
+          <label><input type="checkbox" id="qf-id" checked> Identification</label>
+          <label><input type="checkbox" id="qf-odd" checked> Odd One Out</label>
+          <label><input type="checkbox" id="qf-sr" checked> Short Response</label>
+        </div>
+      </div>
+      <div>
+        <label class="f-lbl" for="qf-topic">2. Topic Focus</label>
+        <select id="qf-topic" class="select-in" style="width:100%;">
+          <option value="all">All 6 Math 5 Topics</option>
+          <option value="1">1. Exponential Limits (3.6.1)</option>
+          <option value="2">2. Logarithmic Limits (3.6.2)</option>
+          <option value="3">3. Squeeze Theorem (3.7)</option>
+          <option value="4">4. Trigonometric Limits (3.8.1&ndash;3.8.2)</option>
+          <option value="5">5. Continuity &amp; Discontinuities (4.1&ndash;4.2.2)</option>
+          <option value="6">6. Continuity on Intervals (4.3.1&ndash;4.3.2)</option>
+        </select>
+      </div>
+      <div>
+        <span class="f-lbl">3. Length &amp; Feedback Mode</span>
+        <div class="row">
+          <select id="qf-count" class="select-in">
+            <option value="5">5 Questions</option>
+            <option value="10" selected>10 Questions</option>
+            <option value="15">15 Questions</option>
+            <option value="20">20 Questions</option>
+          </select>
+          <select id="qf-mode" class="select-in">
+            <option value="instant" selected>Instant Check</option>
+            <option value="end">Submit at End</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiz-notice" class="theorem-box hidden" style="background:var(--amber-50);border-left-color:var(--amber-600);"></div>
+
+    <div id="quiz-results" class="results-box hidden" style="border-color:var(--amber-600);">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <span class="badge amber">Quiz Result</span>
+          <h3 style="margin:0.2rem 0;font-size:1.3rem;color:var(--navy-900);">
+            Score: <span id="qz-score" style="color:var(--amber-700);">0 / 0</span> (<span id="qz-pct">0%</span>)
+          </h3>
+        </div>
+        <button type="button" id="btn-retry-quiz" class="btn btn-dark">Start / New Quiz</button>
+      </div>
+    </div>
+
+    <div id="quiz-mount"></div>
+
+    <div class="card row" style="justify-content:space-between;">
+      <span id="quiz-session-lbl" style="font-size:0.82rem;font-weight:700;color:var(--slate-500);">Quiz Session #1</span>
+      <button type="button" id="btn-submit-quiz" class="btn btn-amber">Check All Quiz Answers</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  Math 5 Differential Calculus Portal &bull; Lessons 3.6.1&ndash;3.8.2 &amp; Lessons 4.1&ndash;4.3.2 &bull; Offline &amp; Sandbox-Ready
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  /* =========================================================================
+     1. SANDBOX-SAFE STORAGE & CORE UTILITIES
+     ========================================================================= */
+  window.__memStore = window.__memStore || {};
+  const SafeStorage = {
+    get: function(k) {
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          const v = window.localStorage.getItem(k);
+          return v !== null ? v : (window.__memStore[k] !== undefined ? window.__memStore[k] : null);
+        }
+      } catch (e) {}
+      return window.__memStore[k] !== undefined ? window.__memStore[k] : null;
+    },
+    set: function(k, v) {
+      window.__memStore[k] = String(v);
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.setItem(k, String(v));
+        }
+      } catch (e) {}
+    }
+  };
+
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  function normMath(s) {
+    return String(s || '')
+      .toLowerCase()
+      .replace(/\s+/g, '')
+      .replace(/\u221e|infinity/g, 'inf')
+      .replace(/\u03c0/g, 'pi')
+      .replace(/\u221a/g, 'sqrt')
+      .replace(/\u222a/g, 'u')
+      .replace(/^\+/, '');
+  }
+
+  function checkIdAns(q, userVal, override) {
+    if (override) return true;
+    const n = normMath(userVal);
+    if (!n) return false;
+    for (let i = 0; i < q.acc.length; i++) {
+      if (normMath(q.acc[i]) === n) return true;
+    }
+    return false;
+  }
+
+  function switchTab(name) {
+    const tabs = ['review', 'formulas', 'exam', 'quiz'];
+    for (let i = 0; i < tabs.length; i++) {
+      const t = tabs[i];
+      const panel = document.getElementById('panel-' + t);
+      const btn = document.querySelector('#main-nav .nav-btn[data-tab="' + t + '"]');
+      const act = (t === name);
+      if (panel) panel.classList.toggle('active', act);
+      if (btn) {
+        btn.classList.toggle('active', act);
+        btn.setAttribute('aria-selected', act ? 'true' : 'false');
+      }
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function jumpToId(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* =========================================================================
+     2. INTERACTIVE UNIT CIRCLE DATA & RENDERER (16 STANDARD ANGLES)
+     ========================================================================= */
+  const UC_ANGLES = [
+    { deg: 0,   rad: '0',      ang: 0,           q: 'Axis (+x)', cos: '1',      sin: '0',      tan: '0',         csc: 'undefined', sec: '1',         cot: 'undefined' },
+    { deg: 30,  rad: '\u03c0/6',  ang: Math.PI/6,   q: 'Quadrant I',  cos: '\u221a3/2',   sin: '1/2',    tan: '\u221a3/3',    csc: '2',         sec: '2\u221a3/3',   cot: '\u221a3' },
+    { deg: 45,  rad: '\u03c0/4',  ang: Math.PI/4,   q: 'Quadrant I',  cos: '\u221a2/2',   sin: '\u221a2/2',   tan: '1',         csc: '\u221a2',      sec: '\u221a2',      cot: '1' },
+    { deg: 60,  rad: '\u03c0/3',  ang: Math.PI/3,   q: 'Quadrant I',  cos: '1/2',    sin: '\u221a3/2',   tan: '\u221a3',      csc: '2\u221a3/3',   sec: '2',         cot: '\u221a3/3' },
+    { deg: 90,  rad: '\u03c0/2',  ang: Math.PI/2,   q: 'Axis (+y)', cos: '0',      sin: '1',      tan: 'undefined', csc: '1',         sec: 'undefined', cot: '0' },
+    { deg: 120, rad: '2\u03c0/3', ang: 2*Math.PI/3, q: 'Quadrant II', cos: '-1/2',   sin: '\u221a3/2',   tan: '-\u221a3',     csc: '2\u221a3/3',   sec: '-2',        cot: '-\u221a3/3' },
+    { deg: 135, rad: '3\u03c0/4', ang: 3*Math.PI/4, q: 'Quadrant II', cos: '-\u221a2/2',  sin: '\u221a2/2',   tan: '-1',        csc: '\u221a2',      sec: '-\u221a2',     cot: '-1' },
+    { deg: 150, rad: '5\u03c0/6', ang: 5*Math.PI/6, q: 'Quadrant II', cos: '-\u221a3/2',  sin: '1/2',    tan: '-\u221a3/3',   csc: '2',         sec: '-2\u221a3/3',  cot: '-\u221a3' },
+    { deg: 180, rad: '\u03c0',    ang: Math.PI,     q: 'Axis (-x)', cos: '-1',     sin: '0',      tan: '0',         csc: 'undefined', sec: '-1',        cot: 'undefined' },
+    { deg: 210, rad: '7\u03c0/6', ang: 7*Math.PI/6, q: 'Quadrant III',cos: '-\u221a3/2',  sin: '-1/2',   tan: '\u221a3/3',    csc: '-2',        sec: '-2\u221a3/3',  cot: '\u221a3' },
+    { deg: 225, rad: '5\u03c0/4', ang: 5*Math.PI/4, q: 'Quadrant III',cos: '-\u221a2/2',  sin: '-\u221a2/2',  tan: '1',         csc: '-\u221a2',     sec: '-\u221a2',     cot: '1' },
+    { deg: 240, rad: '4\u03c0/3', ang: 4*Math.PI/3, q: 'Quadrant III',cos: '-1/2',   sin: '-\u221a3/2',  tan: '\u221a3',      csc: '-2\u221a3/3',  sec: '-2',        cot: '\u221a3/3' },
+    { deg: 270, rad: '3\u03c0/2', ang: 3*Math.PI/2, q: 'Axis (-y)', cos: '0',      sin: '-1',     tan: 'undefined', csc: '-1',        sec: 'undefined', cot: '0' },
+    { deg: 300, rad: '5\u03c0/3', ang: 5*Math.PI/3, q: 'Quadrant IV', cos: '1/2',    sin: '-\u221a3/2',  tan: '-\u221a3',     csc: '-2\u221a3/3',  sec: '2',         cot: '-\u221a3/3' },
+    { deg: 315, rad: '7\u03c0/4', ang: 7*Math.PI/4, q: 'Quadrant IV', cos: '\u221a2/2',   sin: '-\u221a2/2',  tan: '-1',        csc: '-\u221a2',     sec: '\u221a2',      cot: '-1' },
+    { deg: 330, rad: '11\u03c0/6',ang: 11*Math.PI/6,q: 'Quadrant IV', cos: '\u221a3/2',   sin: '-1/2',   tan: '-\u221a3/3',   csc: '-2',        sec: '2\u221a3/3',   cot: '-\u221a3' }
+  ];
+
+  let selectedUcIdx = 0;
+
+  function renderUnitCircle() {
+    const svg = document.getElementById('unit-circle-svg');
+    const R = 175;
+    let s = '';
+    // Quadrant shading & labels
+    s += '<rect x="0" y="-245" width="245" height="245" fill="#eff6ff" opacity="0.55"/>';
+    s += '<rect x="-245" y="-245" width="245" height="245" fill="#ecfdf5" opacity="0.45"/>';
+    s += '<rect x="-245" y="0" width="245" height="245" fill="#fffbeb" opacity="0.45"/>';
+    s += '<rect x="0" y="0" width="245" height="245" fill="#fff1f2" opacity="0.45"/>';
+    s += '<text x="195" y="-220" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">QI: All (+)</text>';
+    s += '<text x="-195" y="-220" font-size="12" font-weight="bold" fill="#047857" text-anchor="middle">QII: Sin (+)</text>';
+    s += '<text x="-195" y="232" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">QIII: Tan (+)</text>';
+    s += '<text x="195" y="232" font-size="12" font-weight="bold" fill="#be123c" text-anchor="middle">QIV: Cos (+)</text>';
+
+    // Axes & Main Circle
+    s += '<line x1="-245" y1="0" x2="245" y2="0" stroke="#64748b" stroke-width="1.5"/>';
+    s += '<line x1="0" y1="-245" x2="0" y2="245" stroke="#64748b" stroke-width="1.5"/>';
+    s += '<circle cx="0" cy="0" r="' + R + '" fill="none" stroke="#1e3a8a" stroke-width="2.4"/>';
+
+    const cur = UC_ANGLES[selectedUcIdx];
+    const cx = R * Math.cos(cur.ang);
+    const cy = -R * Math.sin(cur.ang);
+
+    // Highlighted Radius & Projection Triangle
+    s += '<line x1="0" y1="0" x2="' + cx.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#dc2626" stroke-width="2.8"/>';
+    s += '<line x1="' + cx.toFixed(1) + '" y1="0" x2="' + cx.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#059669" stroke-width="2" stroke-dasharray="4 3"/>';
+    s += '<line x1="0" y1="0" x2="' + cx.toFixed(1) + '" y2="0" stroke="#2563eb" stroke-width="2.5"/>';
+
+    // All 16 interactive points
+    UC_ANGLES.forEach(function(item, idx) {
+      const px = R * Math.cos(item.ang);
+      const py = -R * Math.sin(item.ang);
+      const lx = (R + 36) * Math.cos(item.ang);
+      const ly = -(R + 36) * Math.sin(item.ang);
+      const isAct = (idx === selectedUcIdx);
+
+      s += '<line x1="0" y1="0" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="#cbd5e1" stroke-width="0.9"/>';
+      s += '<g class="uc-node" data-uc-idx="' + idx + '">';
+      s += '<circle class="dot" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + (isAct ? 8.5 : 6) + '" fill="' + (isAct ? '#dc2626' : '#2563eb') + '" stroke="#fff" stroke-width="2"/>';
+      s += '<text x="' + lx.toFixed(1) + '" y="' + (ly - 3).toFixed(1) + '" font-size="10.5" font-weight="bold" fill="' + (isAct ? '#dc2626' : '#0f172a') + '" text-anchor="middle">' + item.rad + '</text>';
+      s += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 9).toFixed(1) + '" font-size="9" fill="#475569" text-anchor="middle">' + item.deg + '&deg;</text>';
+      s += '</g>';
+    });
+
+    svg.innerHTML = s;
+
+    // Update Inspector Panel
+    document.getElementById('uc-quad-badge').textContent = cur.q;
+    document.getElementById('uc-angle-title').textContent = '\u03b8 = ' + cur.rad + ' rad (' + cur.deg + '\u00b0)';
+    document.getElementById('uc-coord-text').textContent = 'Point (cos \u03b8, sin \u03b8) = (' + cur.cos + ', ' + cur.sin + ')';
+    document.getElementById('uc-sin').textContent = cur.sin;
+    document.getElementById('uc-cos').textContent = cur.cos;
+    document.getElementById('uc-tan').textContent = cur.tan;
+    document.getElementById('uc-csc').textContent = cur.csc;
+    document.getElementById('uc-sec').textContent = cur.sec;
+    document.getElementById('uc-cot').textContent = cur.cot;
+  }
+
+  function buildUnitCircleTable() {
+    let rows = '';
+    UC_ANGLES.forEach(function(a) {
+      rows += '<tr><td><strong>' + a.deg + '&deg;</strong></td><td><strong>' + a.rad + '</strong></td><td>' + a.q + '</td>'
+        + '<td>' + a.cos + '</td><td>' + a.sin + '</td><td>' + a.tan + '</td><td>' + a.csc + '</td><td>' + a.sec + '</td><td>' + a.cot + '</td></tr>';
+    });
+    document.getElementById('uc-table-body').innerHTML = rows;
+  }
+
+  /* =========================================================================
+     3. 104-QUESTION BANK (ALL 6 MATH 5 TOPICS & 4 FORMATS)
+     ========================================================================= */
+  const TOPIC_NAMES = {
+    1: 'Topic 1: Exponential Limits (3.6.1)',
+    2: 'Topic 2: Logarithmic Limits (3.6.2)',
+    3: 'Topic 3: Squeeze Theorem (3.7)',
+    4: 'Topic 4: Trigonometric Limits (3.8.1–3.8.2)',
+    5: 'Topic 5: Continuity & Discontinuities (4.1–4.2.2)',
+    6: 'Topic 6: Continuity on Intervals (4.3.1–4.3.2)'
+  };
+
+  const BANK = {
+    mc: [
+      { id:'mc1', t:1, q:'Evaluate lim(x → −∞) 5^x.', o:['0', '1', '+∞', '−∞'], a:0, e:'Since base b = 5 > 1, as x → −∞, 5^x approaches the horizontal asymptote y = 0.' },
+      { id:'mc2', t:1, q:'Evaluate lim(x → +∞) (1/3)^x.', o:['+∞', '1/3', '0', '−∞'], a:2, e:'For exponential decay 0 < b < 1, b^x → 0 as x → +∞.' },
+      { id:'mc3', t:1, q:'Evaluate lim(x → 0⁻) e^(1/x).', o:['+∞', '1', '0', '−1'], a:2, e:'As x → 0⁻, 1/x → −∞, so e^(1/x) → 0.' },
+      { id:'mc4', t:1, q:'Evaluate lim(x → 0⁺) e^(−1/x).', o:['+∞', '0', '1', '−∞'], a:1, e:'As x → 0⁺, 1/x → +∞ so −1/x → −∞, and e^(−∞) → 0.' },
+      { id:'mc5', t:1, q:'Evaluate lim(x → +∞) (2e^x) / (e^x − 5).', o:['0', '−2/5', '2', '+∞'], a:2, e:'Dividing numerator and denominator by e^x gives 2 / (1 − 5e^(−x)) → 2 / (1 − 0) = 2.' },
+      { id:'mc6', t:1, q:'Evaluate lim(x → −∞) (2e^x) / (e^x − 5).', o:['2', '0', '−5', '+∞'], a:1, e:'As x → −∞, e^x → 0, yielding 2(0) / (0 − 5) = 0.' },
+      { id:'mc7', t:1, q:'Evaluate lim(x → 2) 3^(x² − 4).', o:['0', '1', '3', '9'], a:1, e:'By composition, 3^(2² − 4) = 3^0 = 1.' },
+      { id:'mc8', t:2, q:'Evaluate lim(x → 0⁺) ln(x).', o:['0', '1', '+∞', '−∞'], a:3, e:'Since base e > 1, ln(x) decreases without bound (−∞) as x → 0⁺.' },
+      { id:'mc9', t:2, q:'Evaluate lim(x → 0⁺) log_(1/2)(x).', o:['−∞', '+∞', '0', '1'], a:1, e:'For logarithmic base 0 < b < 1, log_b(x) → +∞ as x → 0⁺.' },
+      { id:'mc10', t:2, q:'Evaluate lim(x → 0⁺) ln(1 / x²).', o:['−∞', '0', '1', '+∞'], a:3, e:'As x → 0⁺, 1/x² → +∞, and ln(+∞) = +∞.' },
+      { id:'mc11', t:2, q:'Evaluate lim(x → 1⁺) ln((x − 1) / x).', o:['0', '1', '−∞', '+∞'], a:2, e:'As x → 1⁺, (x − 1)/x → 0⁺, so ln(0⁺) = −∞.' },
+      { id:'mc12', t:2, q:'Evaluate lim(x → 0⁻) ln(1 − e^x).', o:['0', '−∞', '+∞', '1'], a:1, e:'As x → 0⁻, e^x → 1⁻, so 1 − e^x → 0⁺ and ln(0⁺) = −∞.' },
+      { id:'mc13', t:2, q:'Evaluate lim(x → +∞) [ln(3x + 2) − ln(x + 1)].', o:['0', 'ln 3', '3', '+∞'], a:1, e:'Combine logs: ln((3x + 2)/(x + 1)) → ln(3).' },
+      { id:'mc14', t:2, q:'Evaluate lim(x → 3) log_2(x² − 1).', o:['2', '3', '4', '8'], a:1, e:'Direct substitution: log_2(9 − 1) = log_2(8) = 3.' },
+      { id:'mc15', t:3, q:'If −x² ≤ g(x) ≤ x² for all x ≠ 0, what is lim(x → 0) g(x)?', o:['1', '−1', '0', 'Does not exist'], a:2, e:'Both −x² and x² approach 0 as x → 0, so by the Squeeze Theorem lim g(x) = 0.' },
+      { id:'mc16', t:3, q:'Evaluate lim(x → 0) x² sin(1/x).', o:['1', '0', '+∞', 'Does not exist'], a:1, e:'−x² ≤ x² sin(1/x) ≤ x² and both outer bounds go to 0.' },
+      { id:'mc17', t:3, q:'Evaluate lim(x → +∞) (2x² − cos(4x)) / (x² − 1).', o:['0', '1', '2', '4'], a:2, e:'Bounded between (2x² − 1)/(x² − 1) and (2x² + 1)/(x² − 1), both approaching 2.' },
+      { id:'mc18', t:3, q:'Evaluate lim(x → 0) x² e^(sin(1/x)).', o:['e', '1/e', '0', '1'], a:2, e:'x²e^(−1) ≤ x²e^(sin(1/x)) ≤ x²e; both outer limits equal 0.' },
+      { id:'mc19', t:3, q:'Evaluate lim(x → +∞) (sin x) / x.', o:['1', '0', '+∞', 'Does not exist'], a:1, e:'−1/x ≤ (sin x)/x ≤ 1/x for x > 0; as x → +∞, both bounds approach 0.' },
+      { id:'mc20', t:3, q:'Using u − 1 < ⌊u⌋ ≤ u, evaluate lim(x → 0⁺) x(⌊1/x⌋ + ⌊2/x⌋ + ... + ⌊15/x⌋).', o:['15', '60', '120', '240'], a:2, e:'1 + 2 + ... + 15 = 120; squeezed between 120 − 15x and 120, giving 120.' },
+      { id:'mc21', t:4, q:'Evaluate lim(x → 0) sin(7x) / (3x).', o:['0', '1', '7/3', '3/7'], a:2, e:'Multiply top and bottom by 7: (7/3) · lim [sin(7x)/(7x)] = 7/3.' },
+      { id:'mc22', t:4, q:'Evaluate lim(x → 0) (1 − cos x) / x².', o:['0', '1', '1/2', '2'], a:2, e:'Multiply by (1 + cos x)/(1 + cos x) to get sin²x / [x²(1 + cos x)] → 1² / 2 = 1/2.' },
+      { id:'mc23', t:4, q:'Evaluate lim(x → π/2) (4 − 4 sin x) / (3 cos² x).', o:['0', '2/3', '4/3', '1/3'], a:1, e:'4(1 − sin x) / [3(1 − sin x)(1 + sin x)] = 4 / [3(1 + 1)] = 2/3.' },
+      { id:'mc24', t:4, q:'Evaluate lim(x → 5) 2 tan(x − 5) / (x² − 6x + 5).', o:['2', '1/2', '1/4', '0'], a:1, e:'Factor denominator (x − 5)(x − 1): 2 · [sin(x−5)/(x−5)] · 1/[cos(x−5)(x−1)] → 2(1)(1/4) = 1/2.' },
+      { id:'mc25', t:4, q:'Evaluate lim(x → 0) [sin(2x) sin(3x)] / [x sin(5x)].', o:['6/5', '5/6', '1', '0'], a:0, e:'Rewrite as [sin(2x)/x] · [sin(3x)/x] / [sin(5x)/x] = (2 · 3) / 5 = 6/5.' },
+      { id:'mc26', t:4, q:'Evaluate lim(x → π/4) cos(2x) / (1 − √2 sin x).', o:['0', '1', '2', '√2'], a:2, e:'cos(2x) = 1 − 2sin²x = (1 − √2 sin x)(1 + √2 sin x) → 1 + √2(√2/2) = 2.' },
+      { id:'mc27', t:4, q:'Evaluate lim(x → 0⁺) cot x.', o:['0', '1', '−∞', '+∞'], a:3, e:'cot x = cos x / sin x; as x → 0⁺, cos x → 1 and sin x → 0⁺, so cot x → +∞.' },
+      { id:'mc28', t:5, q:'Which condition is NOT required for f to be continuous at x = c?', o:['f(c) is defined', 'lim(x → c) f(x) exists', 'lim(x → c) f(x) = f(c)', 'f(c) = 0'], a:3, e:'f(c) does not need to equal 0; it must equal lim(x → c) f(x).' },
+      { id:'mc29', t:5, q:'What type of discontinuity does f(x) = (x² − 9) / (x − 3) have at x = 3?', o:['Removable discontinuity', 'Jump essential discontinuity', 'Infinite essential discontinuity', 'No discontinuity'], a:0, e:'lim(x → 3) f(x) = 6 exists, while f(3) is undefined—a removable hole.' },
+      { id:'mc30', t:5, q:'What type of discontinuity does f(x) = |x − 1| / (x − 1) have at x = 1?', o:['Removable discontinuity', 'Jump essential discontinuity', 'Infinite essential discontinuity', 'Continuous at x = 1'], a:1, e:'Left limit is −1 and right limit is +1 (finite but unequal), creating a jump discontinuity.' },
+      { id:'mc31', t:5, q:'What type of discontinuity does f(x) = 5 / (x + 2) have at x = −2?', o:['Removable discontinuity', 'Jump essential discontinuity', 'Infinite essential discontinuity', 'Continuous everywhere'], a:2, e:'One-sided limits at x = −2 are −∞ and +∞, giving an infinite essential discontinuity.' },
+      { id:'mc32', t:5, q:'Find k so that f(x) = { kx + 1 if x ≤ 2; x² + 3 if x > 2 } is continuous at x = 2.', o:['2', '3', '4', '5'], a:1, e:'2k + 1 = 2² + 3 = 7 ⇒ 2k = 6 ⇒ k = 3.' },
+      { id:'mc33', t:6, q:'On which interval is f(x) = √(9 − x²) continuous?', o:['(−3, 3)', '[−3, 3]', '(−∞, ∞)', '[0, 3]'], a:1, e:'9 − x² ≥ 0 gives [−3, 3], and both endpoints satisfy one-sided continuity.' },
+      { id:'mc34', t:6, q:'On which interval is f(x) = √x / (x − 4) continuous?', o:['[0, ∞)', '[0, 4) ∪ (4, ∞)', '(0, 4) ∪ (4, ∞)', '(−∞, 4) ∪ (4, ∞)'], a:1, e:'x ≥ 0 from √x and x ≠ 4 from the denominator yields [0, 4) ∪ (4, ∞).' },
+      { id:'mc35', t:6, q:'On which interval is f(x) = ln(x − 2) continuous?', o:['[2, ∞)', '(2, ∞)', '(−∞, 2)', '(0, ∞)'], a:1, e:'Logarithms require a strictly positive argument: x − 2 > 0 ⇒ (2, ∞).' },
+      { id:'mc36', t:6, q:'On which interval is f(x) = ∛(x − 5) continuous?', o:['[5, ∞)', '(5, ∞)', '(−∞, ∞)', '(−∞, 5]'], a:2, e:'Odd-index roots are defined and continuous for all real numbers (−∞, ∞).' }
+    ],
+
+    id: [
+      { id:'id1', t:1, q:'Evaluate the exact value of lim(x → +∞) (4e^x + 1) / (2e^x − 3).', acc:['2'], c:'2', e:'Divide numerator and denominator by e^x: (4 + e^(−x)) / (2 − 3e^(−x)) → 4/2 = 2.' },
+      { id:'id2', t:1, q:'Evaluate lim(x → 0⁺) e^(1/x) (enter +inf, -inf, or a number).', acc:['+inf','inf'], c:'+∞', e:'As x → 0⁺, 1/x → +∞, so e^(1/x) → +∞.' },
+      { id:'id3', t:1, q:'Evaluate lim(x → +∞) (0.75)^x.', acc:['0'], c:'0', e:'Since 0 < 0.75 < 1, (0.75)^x → 0 as x → +∞.' },
+      { id:'id4', t:1, q:'Evaluate lim(x → −∞) (3e^x) / (e^x + 4).', acc:['0'], c:'0', e:'As x → −∞, e^x → 0, giving 0 / 4 = 0.' },
+      { id:'id5', t:2, q:'Evaluate lim(x → 0⁺) ln(x) (enter +inf, -inf, or a number).', acc:['-inf'], c:'−∞', e:'As x → 0⁺, ln(x) → −∞.' },
+      { id:'id6', t:2, q:'Evaluate the exact value of lim(x → 2) log_3(x² + 5).', acc:['2'], c:'2', e:'log_3(2² + 5) = log_3(9) = 2.' },
+      { id:'id7', t:2, q:'Evaluate lim(x → +∞) [ln(5x + 1) − ln(x + 4)] in exact logarithmic form.', acc:['ln(5)','ln5'], c:'ln(5)', e:'ln((5x + 1)/(x + 4)) → ln(5).' },
+      { id:'id8', t:2, q:'Evaluate lim(x → 0⁺) log_(1/4)(x) (enter +inf, -inf, or a number).', acc:['+inf','inf'], c:'+∞', e:'Since 0 < 1/4 < 1, log_(1/4)(x) → +∞ as x → 0⁺.' },
+      { id:'id9', t:3, q:'Evaluate lim(x → 0) x^4 cos(3/x).', acc:['0'], c:'0', e:'−x^4 ≤ x^4 cos(3/x) ≤ x^4; both bounds approach 0.' },
+      { id:'id10', t:3, q:'Evaluate lim(x → +∞) (5x + sin x) / x.', acc:['5'], c:'5', e:'5 − 1/x ≤ (5x + sin x)/x ≤ 5 + 1/x; both bounds approach 5.' },
+      { id:'id11', t:3, q:'Evaluate lim(x → 0⁺) x(⌊1/x⌋ + ⌊2/x⌋ + ... + ⌊10/x⌋).', acc:['55'], c:'55', e:'Sum of 1 to 10 is 55; squeezed between 55 − 10x and 55.' },
+      { id:'id12', t:4, q:'Evaluate lim(x → 0) sin(9x) / (3x).', acc:['3'], c:'3', e:'9/3 = 3.' },
+      { id:'id13', t:4, q:'Evaluate lim(x → 0) sin(4x) / sin(6x) as a simplified fraction.', acc:['2/3'], c:'2/3', e:'4/6 simplifies to 2/3.' },
+      { id:'id14', t:4, q:'Evaluate lim(x → 0) (1 − cos(4x)) / x².', acc:['8'], c:'8', e:'Using (1 − cos kx)/x² → k²/2: 4² / 2 = 16 / 2 = 8.' },
+      { id:'id15', t:4, q:'Evaluate lim(x → 0) tan(5x) / (2x) as a simplified fraction.', acc:['5/2','2.5'], c:'5/2', e:'tan(5x)/(2x) = [sin(5x)/(2x)] · (1/cos 5x) → (5/2)(1) = 5/2.' },
+      { id:'id16', t:4, q:'What is the exact value of sin(5π/6) on the unit circle?', acc:['1/2','0.5'], c:'1/2', e:'5π/6 is in Quadrant II with reference angle π/6, where sin = +1/2.' },
+      { id:'id17', t:4, q:'What is the exact value of cos(4π/3) on the unit circle?', acc:['-1/2','-0.5'], c:'−1/2', e:'4π/3 is in Quadrant III with reference angle π/3, where cos = −1/2.' },
+      { id:'id18', t:5, q:'Identify the type of discontinuity (Removable, Jump, or Infinite) of f(x) = (x² − 16)/(x − 4) at x = 4.', acc:['removable','removable discontinuity'], c:'Removable discontinuity', e:'lim(x → 4) f(x) = 8 exists while f(4) is undefined.' },
+      { id:'id19', t:5, q:'What value F(4) removes the discontinuity of f(x) = (x² − 16)/(x − 4) at x = 4?', acc:['8'], c:'8', e:'Factoring (x − 4)(x + 4)/(x − 4) = x + 4 → 4 + 4 = 8.' },
+      { id:'id20', t:5, q:'Identify the type of discontinuity (Removable, Jump, or Infinite) of f(x) = ⌊x⌋ at x = 2.', acc:['jump','jump discontinuity','jump essential','jump essential discontinuity'], c:'Jump essential discontinuity', e:'Left limit is 1 and right limit is 2 (finite but unequal).' },
+      { id:'id21', t:5, q:'Find c so that f(x) = { cx − 2 if x ≤ 3; 2x + 1 if x > 3 } is continuous at x = 3.', acc:['3'], c:'3', e:'3c − 2 = 2(3) + 1 = 7 ⇒ 3c = 9 ⇒ c = 3.' },
+      { id:'id22', t:6, q:'State the interval of continuity for f(x) = √(x − 7) using interval notation.', acc:['[7,+inf)','[7,inf)'], c:'[7, +∞)', e:'x − 7 ≥ 0 gives [7, +∞), with right-continuity at x = 7.' },
+      { id:'id23', t:6, q:'State the interval of continuity for f(x) = 1 / √(5 − x) using interval notation.', acc:['(-inf,5)'], c:'(−∞, 5)', e:'Denominator requires 5 − x > 0 strictly, so x < 5 ⇒ (−∞, 5).' },
+      { id:'id24', t:6, q:'State the interval of continuity for f(x) = log_5(x + 3) using interval notation.', acc:['(-3,+inf)','(-3,inf)'], c:'(−3, +∞)', e:'Log argument requires x + 3 > 0 ⇒ (−3, +∞).' }
+    ],
+
+    odd: [
+      { id:'odd1', t:1, q:'Select the limit that does NOT equal 0:', items:['lim(x → −∞) e^x', 'lim(x → +∞) (1/2)^x', 'lim(x → 0⁻) e^(1/x)', 'lim(x → 0⁺) e^(1/x)'], a:3, e:'lim(x → 0⁺) e^(1/x) = +∞, whereas the other three all equal 0.' },
+      { id:'odd2', t:1, q:'Select the exponential function that exhibits decay (approaches 0 as x → +∞):', items:['f(x) = e^x', 'f(x) = (4/3)^x', 'f(x) = (3/4)^x', 'f(x) = 2^x'], a:2, e:'(3/4)^x has base 0 < b < 1, whereas the others have b > 1.' },
+      { id:'odd3', t:1, q:'Select the limit that does NOT equal +∞:', items:['lim(x → +∞) 3^x', 'lim(x → −∞) (1/4)^x', 'lim(x → 0⁻) e^(−1/x)', 'lim(x → 0⁺) e^(−1/x)'], a:3, e:'lim(x → 0⁺) e^(−1/x) = 0, while the other three equal +∞.' },
+      { id:'odd4', t:2, q:'Select the logarithmic limit that equals +∞ (all others equal −∞):', items:['lim(x → 0⁺) ln(x)', 'lim(x → 1⁺) ln(x − 1)', 'lim(x → 0⁺) log_(1/3)(x)', 'lim(x → 0⁻) ln(1 − e^x)'], a:2, e:'Base 1/3 < 1 causes log_(1/3)(x) → +∞ as x → 0⁺; the rest approach −∞.' },
+      { id:'odd5', t:2, q:'Select the expression that is NOT in the domain of f(x) = ln(x − 4):', items:['x = 5', 'x = 4.01', 'x = 10', 'x = 4'], a:3, e:'At x = 4, the argument is 0, which is outside the domain (4, ∞).' },
+      { id:'odd6', t:2, q:'Select the limit that does NOT equal ln(2):', items:['lim(x → +∞) [ln(2x + 1) − ln(x)]', 'lim(x → 4) ln(x − 2)', 'lim(x → 0) ln(2e^x)', 'lim(x → 0⁺) ln(2/x)'], a:3, e:'lim(x → 0⁺) ln(2/x) = +∞, whereas the other three evaluate to ln(2).' },
+      { id:'odd7', t:3, q:'Select the function to which the Squeeze Theorem CANNOT be applied to show limit = 0 at x = 0:', items:['g(x) = x sin(1/x)', 'g(x) = x² cos(1/x)', 'g(x) = sin(1/x)', 'g(x) = x² e^(sin(1/x))'], a:2, e:'g(x) = sin(1/x) oscillates between −1 and 1 without a shrinking amplitude factor, so its limit DNE.' },
+      { id:'odd8', t:3, q:'Select the inequality that is FALSE for all nonzero real numbers x:', items:['−1 ≤ sin(1/x) ≤ 1', '−1 ≤ cos(5x) ≤ 1', '−x ≤ x sin(1/x) ≤ x', '−|x| ≤ x sin(1/x) ≤ |x|'], a:2, e:'−x ≤ x sin(1/x) ≤ x fails when x < 0 because multiplying by negative x reverses inequalities.' },
+      { id:'odd9', t:3, q:'Select the limit that does NOT equal 0:', items:['lim(x → 0) x² sin(1/x)', 'lim(x → +∞) (cos x)/x', 'lim(x → 0) (1 − cos x)/x', 'lim(x → 0) (sin x)/x'], a:3, e:'lim(x → 0) (sin x)/x = 1, while the other three equal 0.' },
+      { id:'odd10', t:4, q:'Select the trigonometric limit that does NOT equal 1:', items:['lim(x → 0) (sin x)/x', 'lim(x → 0) (tan x)/x', 'lim(x → 0) sin(4x)/(4x)', 'lim(x → +∞) (sin x)/x'], a:3, e:'As x → +∞, (sin x)/x = 0, whereas the three limits at 0 equal 1.' },
+      { id:'odd11', t:4, q:'Select the angle where cos(&theta;) is NOT equal to 1/2:', items:['&theta; = &pi;/3', '&theta; = 5&pi;/3', '&theta; = &minus;&pi;/3', '&theta; = 2&pi;/3'], a:3, e:'At &theta; = 2&pi;/3 (Quadrant II), cos(2&pi;/3) = −1/2.' },
+      { id:'odd12', t:4, q:'Select the identity that is INCORRECT:', items:['sin²x + cos²x = 1', '1 + tan²x = sec²x', 'cos(2x) = 1 − 2sin²x', 'sin(2x) = sin x + cos x'], a:3, e:'The true double-angle identity is sin(2x) = 2 sin x cos x.' },
+      { id:'odd13', t:4, q:'Select the limit that equals 1/2 (all others equal 2):', items:['lim(x → 0) sin(2x)/x', 'lim(x → 0) (1 − cos 2x)/x²', 'lim(x → &pi;/4) cos(2x)/(1 − &radic;2 sin x)', 'lim(x → 0) (1 − cos x)/x²'], a:3, e:'lim(x → 0) (1 − cos x)/x² = 1/2, while the other three all equal 2.' },
+      { id:'odd14', t:5, q:'Select the function that has a REMOVABLE discontinuity (others are Essential):', items:['f(x) = (x² − 4)/(x − 2) at x = 2', 'f(x) = 1/(x − 2) at x = 2', 'f(x) = &LeftFloor;x&RightFloor; at x = 2', 'f(x) = |x − 2|/(x − 2) at x = 2'], a:0, e:'(x² − 4)/(x − 2) has a finite two-sided limit of 4 at x = 2 (removable hole).' },
+      { id:'odd15', t:5, q:'Select the function that has a JUMP essential discontinuity at x = 0:', items:['f(x) = |x|/x', 'f(x) = (sin x)/x', 'f(x) = 1/x²', 'f(x) = x² + 1'], a:0, e:'|x|/x jumps from −1 (x < 0) to +1 (x > 0) at x = 0.' },
+      { id:'odd16', t:5, q:'Select the function that IS continuous at x = 3:', items:['f(x) = (x² − 9)/(x − 3)', 'f(x) = 1/(x − 3)', 'f(x) = &radic;(x + 1)', 'f(x) = &LeftFloor;x&RightFloor;'], a:2, e:'f(x) = √(x + 1) is continuous on [−1, ∞), including x = 3 where f(3) = 2.' },
+      { id:'odd17', t:6, q:'Select the function that is NOT continuous on the entire real line (−∞, ∞):', items:['f(x) = x³ − 4x + 1', 'f(x) = sin x + cos x', 'f(x) = e^(2x)', 'f(x) = tan x'], a:3, e:'tan x has infinite discontinuities at odd multiples of π/2.' },
+      { id:'odd18', t:6, q:'Select the number that is NOT in the interval of continuity of f(x) = √(16 − x²):', items:['x = 0', 'x = −4', 'x = 4', 'x = 5'], a:3, e:'The interval of continuity is [−4, 4]; x = 5 makes 16 − x² = −9 < 0.' },
+      { id:'odd19', t:6, q:'Select the function whose interval of continuity is (0, ∞) rather than [0, ∞):', items:['f(x) = &radic;x', 'f(x) = x^(3/2)', 'f(x) = ln x', 'f(x) = &radic;x + 5'], a:2, e:'ln x is undefined at x = 0, so it is continuous on (0, ∞), whereas √x is right-continuous at 0.' }
+    ],
+
+    sr: [
+      { id:'sr1', t:1, q:'Evaluate both lim(x → +∞) (3e^x − 4) / (2e^x + 7) and lim(x → −∞) (3e^x − 4) / (2e^x + 7), showing each algebraic step.', model:'At +∞ (∞/∞): Divide numerator and denominator by e^x to get (3 − 4e^(−x)) / (2 + 7e^(−x)). Since e^(−x) → 0 as x → +∞, the limit is (3 − 0)/(2 + 0) = 3/2. At −∞: Since e^x → 0 as x → −∞, direct evaluation gives (3(0) − 4)/(2(0) + 7) = −4/7.', rubric:['Divides by e^x properly at +∞ to obtain 3/2 (2.5 pts)', 'Applies lim(x→−∞) e^x = 0 to obtain −4/7 (2.5 pts)'] },
+      { id:'sr2', t:1, q:'Explain why lim(x → 0) e^(1/x) does not exist by evaluating both one-sided limits using the substitution m = 1/x.', model:'Let m = 1/x. From the right (x → 0⁺), m → +∞; since base e > 1, lim(m→+∞) e^m = +∞. From the left (x → 0⁻), m → −∞; since e > 1, lim(m→−∞) e^m = 0. Because the right-hand limit (+∞) does not equal the left-hand limit (0), the two-sided limit does not exist.', rubric:['Evaluates right-hand limit via m = 1/x → +∞ to get +∞ (2 pts)', 'Evaluates left-hand limit via m = 1/x → −∞ to get 0 (2 pts)', 'Concludes two-sided limit DNE because one-sided limits differ (1 pt)'] },
+      { id:'sr3', t:2, q:'Evaluate lim(x → 2⁺) ln((x − 2) / (x + 1)) and lim(x → +∞) [ln(4x² + 1) − 2 ln(x + 3)], showing all logarithmic steps.', model:'First limit: As x → 2⁺, x − 2 → 0⁺ and x + 1 → 3, so the inner fraction u = (x − 2)/(x + 1) → 0⁺. Since base e > 1, lim(u→0⁺) ln(u) = −∞. Second limit: Rewrite 2 ln(x + 3) = ln((x + 3)²) and combine into ln[(4x² + 1)/(x² + 6x + 9)]. Inside approaches 4, so the limit is ln(4).', rubric:['Correctly shows inner argument → 0⁺ and evaluates ln(0⁺) = −∞ (2.5 pts)', 'Uses power & quotient log laws to simplify second limit to ln(4) (2.5 pts)'] },
+      { id:'sr4', t:3, q:'Use the Squeeze Theorem to prove that lim(x → 0) x² cos(5/x) = 0. State the inequalities, verify hypotheses, and show both outer limits.', model:'For all x ≠ 0, −1 ≤ cos(5/x) ≤ 1. Since x² > 0 for all x ≠ 0, multiplying through preserves the inequalities: −x² ≤ x² cos(5/x) ≤ x². Taking limits as x → 0: lim(x→0) (−x²) = 0 and lim(x→0) (x²) = 0. By the Squeeze Theorem, lim(x→0) x² cos(5/x) = 0.', rubric:['Starts with −1 ≤ cos(5/x) ≤ 1 for x ≠ 0 (1.5 pts)', 'Multiplies by x² > 0 to establish −x² ≤ g(x) ≤ x² (1.5 pts)', 'Evaluates both outer limits to 0 and cites Squeeze Theorem (2 pts)'] },
+      { id:'sr5', t:3, q:'Evaluate lim(x → 0⁺) x(⌊1/x⌋ + ⌊2/x⌋ + ⌊3/x⌋ + ⌊4/x⌋) using the greatest integer inequality u − 1 < ⌊u⌋ ≤ u.', model:'For each k ∈ {1, 2, 3, 4} and x > 0, (k/x) − 1 < ⌊k/x⌋ ≤ k/x. Summing all four inequalities gives (1+2+3+4)/x − 4 < Σ ⌊k/x⌋ ≤ 10/x, or 10/x − 4 < Σ ⌊k/x⌋ ≤ 10/x. Multiplying by x > 0 yields 10 − 4x < x Σ ⌊k/x⌋ ≤ 10. As x → 0⁺, both 10 − 4x and 10 approach 10, so the limit is 10.', rubric:['Writes u − 1 < ⌊u⌋ ≤ u for k = 1..4 and sums to 10/x − 4 (2 pts)', 'Multiplies by x > 0 to get 10 − 4x < f(x) ≤ 10 (1.5 pts)', 'Applies Squeeze Theorem as x → 0⁺ to conclude limit = 10 (1.5 pts)'] },
+      { id:'sr6', t:4, q:'Evaluate lim(x → 0) (1 − cos(3x)) / x² without L’Hôpital’s Rule, showing the trigonometric identity or conjugate algebra clearly.', model:'Multiply numerator and denominator by (1 + cos 3x): (1 − cos² 3x) / [x²(1 + cos 3x)] = sin²(3x) / [x²(1 + cos 3x)]. Rewrite as [sin(3x)/x]² · [1 / (1 + cos 3x)]. Since lim(x→0) sin(3x)/x = 3 and cos(0) = 1, we obtain 3² · [1 / (1 + 1)] = 9/2.', rubric:['Uses conjugate (1 + cos 3x) and Pythagorean identity 1 − cos²(3x) = sin²(3x) (2.5 pts)', 'Applies lim sin(3x)/x = 3 to get 9/2 (2.5 pts)'] },
+      { id:'sr7', t:4, q:'Evaluate lim(x → 3) [4 tan(x − 3)] / (x² − 2x − 3) step-by-step using special trigonometric limits.', model:'Direct substitution gives 0/0. Factor denominator: x² − 2x − 3 = (x − 3)(x + 1), and write tan(x − 3) = sin(x − 3)/cos(x − 3). Group as 4 · [sin(x − 3)/(x − 3)] · 1 / [cos(x − 3)(x + 1)]. As x → 3, sin(x − 3)/(x − 3) → 1, cos(0) = 1, and x + 1 = 4, yielding 4(1)(1/4) = 1.', rubric:['Factors denominator and rewrites tan(x − 3) = sin(x − 3)/cos(x − 3) (2 pts)', 'Isolates sin(x − 3)/(x − 3) → 1 and evaluates remaining factor to get 1 (3 pts)'] },
+      { id:'sr8', t:5, q:'Determine the values of a and b that make f(x) = { 2x + a if x < 1; 5 if x = 1; bx² − 1 if x > 1 } continuous at x = 1.', model:'For continuity at x = 1, we need lim(x→1⁻) f(x) = lim(x→1⁺) f(x) = f(1) = 5. Left limit: 2(1) + a = 5 ⇒ a = 3. Right limit: b(1)² − 1 = 5 ⇒ b = 6. Thus a = 3 and b = 6.', rubric:['Sets up three-part continuity equality at x = 1 with f(1) = 5 (1.5 pts)', 'Solves left-hand limit to find a = 3 (1.75 pts)', 'Solves right-hand limit to find b = 6 (1.75 pts)'] },
+      { id:'sr9', t:5, q:'Classify the discontinuity of f(x) = (x² − 5x + 6) / (x² − 4) at x = 2 and at x = −2. If either is removable, write the redefined function F(x).', model:'Factor: f(x) = [(x − 2)(x − 3)] / [(x − 2)(x + 2)]. At x = 2: canceling (x − 2) leaves (x − 3)/(x + 2), so lim(x→2) f(x) = −1/4 exists while f(2) is undefined ⇒ Removable discontinuity. At x = −2: denominator approaches 0 while numerator approaches −5 ⇒ Infinite essential discontinuity. Redefined function: F(x) = f(x) for x ≠ 2, and F(2) = −1/4.', rubric:['Identifies Removable discontinuity at x = 2 with limit −1/4 (2 pts)', 'Identifies Infinite essential discontinuity at x = −2 (1.5 pts)', 'Correctly defines piecewise F(x) with F(2) = −1/4 (1.5 pts)'] },
+      { id:'sr10', t:6, q:'Find the interval(s) on which f(x) = √(x + 2) / (x² − 9) is continuous, justifying each endpoint bracket or parenthesis.', model:'1) Even radical √(x + 2) requires x + 2 ≥ 0 ⇒ x ≥ −2. 2) Denominator x² − 9 ≠ 0 requires x ≠ −3 and x ≠ 3. Since −3 is already excluded by x ≥ −2, only x = 3 breaks the domain. At x = −2, lim(x→−2⁺) f(x) = 0 = f(−2), so −2 is included with a closed bracket. At x = 3, there is a vertical asymptote (open parenthesis). Interval of continuity: [−2, 3) ∪ (3, ∞).', rubric:['Applies radicand ≥ 0 and denominator ≠ 0 restrictions (2 pts)', 'Justifies right-hand continuity at x = −2 and asymptote at x = 3 (1.5 pts)', 'States final interval [−2, 3) ∪ (3, ∞) (1.5 pts)'] }
+    ]
+  };
+
+  /* =========================================================================
+     4. EXAM ENGINE (72 ITEMS = 100 PTS)
+     ========================================================================= */
+  let examAttempt = 0;
+  let exData = { mc: [], id: [], odd: [], sr: [] };
+  let exState = {};
+  let exTimer = null;
+  let exSecs = 0;
+
+  function generateNewExam() {
+    examAttempt++;
+    exData = {
+      mc: shuffle(BANK.mc).slice(0, 30),
+      id: shuffle(BANK.id).slice(0, 20),
+      odd: shuffle(BANK.odd).slice(0, 15),
+      sr: shuffle(BANK.sr).slice(0, 7)
+    };
+    exState = { sub: false, mc: {}, id: {}, idOv: {}, odd: {}, sr: {}, srPts: {} };
+
+    document.getElementById('exam-attempt-lbl').textContent = 'Attempt #' + examAttempt;
+    document.getElementById('exam-results').classList.add('hidden');
+    document.getElementById('exam-submit-bar').classList.remove('hidden');
+
+    clearInterval(exTimer);
+    const mins = parseInt(document.getElementById('exam-timer-select').value, 10) || 0;
+    const tDisp = document.getElementById('exam-timer-disp');
+    if (mins > 0) {
+      exSecs = mins * 60;
+      tDisp.classList.remove('hidden', 'warn');
+      renderExamTimer();
+      exTimer = setInterval(function() {
+        exSecs--;
+        renderExamTimer();
+        if (exSecs <= 0) {
+          clearInterval(exTimer);
+          if (!exState.sub) submitExam();
+        }
+      }, 1000);
+    } else {
+      tDisp.classList.add('hidden');
+    }
+
+    renderExam();
+    updateExamProgress();
+  }
+
+  function renderExamTimer() {
+    const s = Math.max(0, exSecs);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    const el = document.getElementById('exam-timer-disp');
+    el.textContent = String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    if (s <= 300) el.classList.add('warn');
+  }
+
+  function updateExamProgress() {
+    let n = 0;
+    exData.mc.forEach(function(q) { if (exState.mc[q.id] !== undefined) n++; });
+    exData.id.forEach(function(q) { if ((exState.id[q.id] || '').trim()) n++; });
+    exData.odd.forEach(function(q) { if (exState.odd[q.id] !== undefined) n++; });
+    exData.sr.forEach(function(q) { if ((exState.sr[q.id] || '').trim()) n++; });
+    document.getElementById('exam-progress-text').textContent = n + ' / 72 answered';
+    document.getElementById('exam-progress-fill').style.width = Math.round((n / 72) * 100) + '%';
+  }
+
+  function renderExam() {
+    const sub = exState.sub;
+    let html = '';
+
+    // Part I: MC (30 x 1 = 30)
+    html += '<div id="exam-p1" class="part-card"><div class="part-head"><span class="badge">Part I &bull; 30 Points (30 &times; 1 pt)</span><h3>Multiple Choice</h3><p>Select the single best answer.</p></div>';
+    exData.mc.forEach(function(q, i) {
+      const sel = exState.mc[q.id];
+      const cls = sub ? (sel === q.a ? 'correct' : 'incorrect') : '';
+      html += '<div class="q-card ' + cls + '"><div class="q-top"><p class="q-text">' + (i + 1) + '. ' + escHtml(q.q) + '</p><span class="q-tag">Topic ' + q.t + '</span></div><div class="opt-list">';
+      q.o.forEach(function(opt, oi) {
+        let bCls = '';
+        if (sub) { if (oi === q.a) bCls = 'ans-ok'; else if (sel === oi) bCls = 'ans-bad'; }
+        else if (sel === oi) bCls = 'selected';
+        html += '<button type="button" class="opt-btn ' + bCls + '" data-ex-mc="' + q.id + '" data-idx="' + oi + '"' + (sub ? ' disabled' : '') + '><strong>' + String.fromCharCode(65 + oi) + '.</strong><span>' + escHtml(opt) + '</span></button>';
+      });
+      html += '</div>';
+      if (sub) {
+        html += '<div class="fb-box"><strong style="color:' + (sel === q.a ? 'var(--emerald-700)' : 'var(--rose-700)') + ';">' + (sel === q.a ? 'Correct (1/1 pt): ' : 'Incorrect (0/1 pt): ') + '</strong>' + escHtml(q.e) + '</div>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+
+    // Part II: ID (20 x 1 = 20)
+    html += '<div id="exam-p2" class="part-card"><div class="part-head"><span class="badge">Part II &bull; 20 Points (20 &times; 1 pt)</span><h3>Identification &amp; Exact Value</h3><p>Enter exact fractions (e.g., 2/3), +inf, -inf, interval notation, or discontinuity type.</p></div>';
+    exData.id.forEach(function(q, i) {
+      const val = exState.id[q.id] || '';
+      const ok = checkIdAns(q, val, exState.idOv[q.id]);
+      const cls = sub ? (ok ? 'correct' : 'incorrect') : '';
+      html += '<div class="q-card ' + cls + '"><div class="q-top"><p class="q-text">' + (i + 31) + '. ' + escHtml(q.q) + '</p><span class="q-tag">Topic ' + q.t + '</span></div>';
+      html += '<input type="text" class="text-in" data-ex-id="' + q.id + '" value="' + escHtml(val) + '" placeholder="Type exact answer..."' + (sub ? ' disabled' : '') + '>';
+      if (sub) {
+        html += '<div class="fb-box"><div class="row" style="justify-content:space-between;margin-bottom:0.3rem;"><span><strong style="color:' + (ok ? 'var(--emerald-700)' : 'var(--rose-700)') + ';">' + (ok ? 'Correct (1/1 pt)' : 'Incorrect (0/1 pt)') + '</strong> &bull; Official Answer: <strong>' + escHtml(q.c) + '</strong></span>';
+        if (!ok) html += '<button type="button" class="btn btn-dark btn-sm" data-ex-ov="' + q.id + '">Mark My Answer Correct</button>';
+        html += '</div><div>' + escHtml(q.e) + '</div></div>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+
+    // Part III: Odd One Out (15 x 1 = 15)
+    html += '<div id="exam-p3" class="part-card"><div class="part-head"><span class="badge">Part III &bull; 15 Points (15 &times; 1 pt)</span><h3>Odd One Out</h3><p>Select the expression or statement that differs from the other three.</p></div>';
+    exData.odd.forEach(function(q, i) {
+      const sel = exState.odd[q.id];
+      const cls = sub ? (sel === q.a ? 'correct' : 'incorrect') : '';
+      html += '<div class="q-card ' + cls + '"><div class="q-top"><p class="q-text">' + (i + 51) + '. ' + escHtml(q.q) + '</p><span class="q-tag">Topic ' + q.t + '</span></div><div class="odd-grid">';
+      q.items.forEach(function(it, ii) {
+        let bCls = '';
+        if (sub) { if (ii === q.a) bCls = 'ans-ok'; else if (sel === ii) bCls = 'ans-bad'; }
+        else if (sel === ii) bCls = 'selected';
+        html += '<button type="button" class="opt-btn ' + bCls + '" data-ex-odd="' + q.id + '" data-idx="' + ii + '"' + (sub ? ' disabled' : '') + '><strong>' + String.fromCharCode(65 + ii) + '.</strong><span>' + it + '</span></button>';
+      });
+      html += '</div>';
+      if (sub) {
+        html += '<div class="fb-box"><strong style="color:' + (sel === q.a ? 'var(--emerald-700)' : 'var(--rose-700)') + ';">' + (sel === q.a ? 'Correct (1/1 pt): ' : 'Incorrect (0/1 pt): ') + '</strong>' + escHtml(q.e) + '</div>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+
+    // Part IV: Short Response (7 x 5 = 35)
+    html += '<div id="exam-p4" class="part-card"><div class="part-head"><span class="badge">Part IV &bull; 35 Points (7 &times; 5 pts)</span><h3>Short Response &amp; Analytical Solutions</h3><p>Write out your step-by-step solution, then score yourself (0&ndash;5 pts) against the rubric upon submission.</p></div>';
+    exData.sr.forEach(function(q, i) {
+      const val = exState.sr[q.id] || '';
+      const pts = exState.srPts[q.id] !== undefined ? exState.srPts[q.id] : 0;
+      html += '<div class="q-card"><div class="q-top"><p class="q-text">' + (i + 66) + '. ' + escHtml(q.q) + '</p><span class="q-tag">Topic ' + q.t + '</span></div>';
+      html += '<textarea class="area-in" data-ex-sr="' + q.id + '" placeholder="Write your step-by-step mathematical solution..."' + (sub ? ' disabled' : '') + '>' + escHtml(val) + '</textarea>';
+      if (sub) {
+        html += '<div class="fb-box"><div style="margin-bottom:0.45rem;"><strong style="color:var(--indigo-600);">Model Solution:</strong> ' + escHtml(q.model) + '</div>';
+        html += '<div><strong>Grading Rubric:</strong><ul style="margin:0.25rem 0 0;padding-left:1.2rem;">';
+        q.rubric.forEach(function(r) { html += '<li>' + escHtml(r) + '</li>'; });
+        html += '</ul></div><div class="sr-bar"><strong style="font-size:0.78rem;margin-right:0.25rem;">Self-Score (' + pts + '/5):</strong>';
+        for (let p = 0; p <= 5; p++) {
+          html += '<button type="button" class="sr-pt ' + (pts === p ? 'active' : '') + '" data-ex-srpt="' + q.id + '" data-pts="' + p + '">' + p + ' pt' + (p === 1 ? '' : 's') + '</button>';
+        }
+        html += '</div></div>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+
+    document.getElementById('exam-mount').innerHTML = html;
+  }
+
+  function submitExam() {
+    exState.sub = true;
+    clearInterval(exTimer);
+    exData.sr.forEach(function(q) {
+      if (exState.srPts[q.id] === undefined) {
+        const len = (exState.sr[q.id] || '').trim().length;
+        exState.srPts[q.id] = len >= 140 ? 4 : (len >= 60 ? 2 : (len >= 15 ? 1 : 0));
+      }
+    });
+    calcExamScore();
+    renderExam();
+    document.getElementById('exam-results').classList.remove('hidden');
+    document.getElementById('exam-submit-bar').classList.add('hidden');
+    jumpToId('exam-results');
+  }
+
+  function calcExamScore() {
+    let mc = 0, id = 0, odd = 0, sr = 0;
+    const stats = {};
+    for (let t = 1; t <= 6; t++) stats[t] = { e: 0, m: 0 };
+
+    exData.mc.forEach(function(q) { stats[q.t].m += 1; if (exState.mc[q.id] === q.a) { mc += 1; stats[q.t].e += 1; } });
+    exData.id.forEach(function(q) { stats[q.t].m += 1; if (checkIdAns(q, exState.id[q.id], exState.idOv[q.id])) { id += 1; stats[q.t].e += 1; } });
+    exData.odd.forEach(function(q) { stats[q.t].m += 1; if (exState.odd[q.id] === q.a) { odd += 1; stats[q.t].e += 1; } });
+    exData.sr.forEach(function(q) { const p = exState.srPts[q.id] || 0; stats[q.t].m += 5; sr += p; stats[q.t].e += p; });
+
+    const total = mc + id + odd + sr;
+    const grade = total >= 90 ? 'A (Mastery)' : total >= 80 ? 'B (Proficient)' : total >= 70 ? 'C (Passing)' : total >= 60 ? 'D (Needs Review)' : 'F (Review Formulas)';
+    document.getElementById('ex-mc').textContent = mc + ' / 30';
+    document.getElementById('ex-id').textContent = id + ' / 20';
+    document.getElementById('ex-odd').textContent = odd + ' / 15';
+    document.getElementById('ex-sr').textContent = sr + ' / 35';
+    document.getElementById('ex-total').textContent = total + ' / 100';
+    document.getElementById('ex-pct').textContent = total + '%';
+    document.getElementById('ex-grade').textContent = grade;
+
+    let mHtml = '';
+    for (let t = 1; t <= 6; t++) {
+      const st = stats[t];
+      const pct = st.m > 0 ? Math.round((st.e / st.m) * 100) : 0;
+      const col = pct >= 80 ? 'var(--emerald-600)' : pct >= 60 ? 'var(--amber-600)' : 'var(--rose-600)';
+      mHtml += '<div class="m-card"><div style="font-weight:800;color:var(--slate-900);">' + escHtml(TOPIC_NAMES[t]) + '</div>'
+        + '<div style="margin-top:0.15rem;color:var(--slate-700);">' + st.e + ' / ' + st.m + ' pts (<strong>' + pct + '%</strong>)</div>'
+        + '<div class="m-bar-bg"><div class="m-bar-fill" style="width:' + pct + '%;background:' + col + ';"></div></div></div>';
+    }
+    document.getElementById('ex-mastery').innerHTML = mHtml;
+  }
+
+  /* =========================================================================
+     5. QUIZ ENGINE (CUSTOMIZABLE DRILL)
+     ========================================================================= */
+  let qzSession = 0;
+  let qzItems = [];
+  let qzState = {};
+
+  function generateNewQuiz() {
+    const useMC = document.getElementById('qf-mc').checked;
+    const useID = document.getElementById('qf-id').checked;
+    const useOdd = document.getElementById('qf-odd').checked;
+    const useSR = document.getElementById('qf-sr').checked;
+    const topVal = document.getElementById('qf-topic').value;
+    const count = parseInt(document.getElementById('qf-count').value, 10) || 10;
+    const notice = document.getElementById('quiz-notice');
+
+    let pool = [];
+    if (useMC) BANK.mc.forEach(function(q) { pool.push(Object.assign({ qt: 'mc' }, q)); });
+    if (useID) BANK.id.forEach(function(q) { pool.push(Object.assign({ qt: 'id' }, q)); });
+    if (useOdd) BANK.odd.forEach(function(q) { pool.push(Object.assign({ qt: 'odd' }, q)); });
+    if (useSR) BANK.sr.forEach(function(q) { pool.push(Object.assign({ qt: 'sr' }, q)); });
+    if (topVal !== 'all') {
+      const tNum = parseInt(topVal, 10);
+      pool = pool.filter(function(q) { return q.t === tNum; });
+    }
+
+    if (pool.length === 0) {
+      notice.textContent = 'No questions match your current filters. Please select at least one Question Type.';
+      notice.classList.remove('hidden');
+      return;
+    }
+    notice.classList.add('hidden');
+
+    qzSession++;
+    qzItems = shuffle(pool).slice(0, Math.min(count, pool.length));
+    qzState = { ans: {}, chk: {}, ov: {}, srPts: {} };
+    document.getElementById('quiz-session-lbl').textContent = 'Quiz Session #' + qzSession + ' (' + qzItems.length + ' items)';
+    document.getElementById('quiz-results').classList.add('hidden');
+    renderQuiz();
+  }
+
+  function renderQuiz() {
+    const instant = document.getElementById('qf-mode').value === 'instant';
+    let html = '';
+
+    qzItems.forEach(function(q, i) {
+      const chk = !!qzState.chk[q.id];
+      const ans = qzState.ans[q.id];
+      const lbl = q.qt === 'mc' ? 'MC (1 pt)' : q.qt === 'id' ? 'ID (1 pt)' : q.qt === 'odd' ? 'Odd One Out (1 pt)' : 'Short Resp (5 pts)';
+      let cCls = '';
+      if (chk) {
+        if (q.qt === 'mc' || q.qt === 'odd') cCls = (ans === q.a) ? 'correct' : 'incorrect';
+        else if (q.qt === 'id') cCls = checkIdAns(q, ans, qzState.ov[q.id]) ? 'correct' : 'incorrect';
+      }
+
+      html += '<div class="q-card ' + cCls + '" style="background:#fff;"><div class="q-top"><p class="q-text">' + (i + 1) + '. ' + escHtml(q.q) + '</p><span class="q-tag">' + lbl + ' &bull; T' + q.t + '</span></div>';
+
+      if (q.qt === 'mc') {
+        html += '<div class="opt-list">';
+        q.o.forEach(function(opt, oi) {
+          let bCls = '';
+          if (chk) { if (oi === q.a) bCls = 'ans-ok'; else if (ans === oi) bCls = 'ans-bad'; }
+          else if (ans === oi) bCls = 'selected';
+          html += '<button type="button" class="opt-btn ' + bCls + '" data-qz-opt="' + q.id + '" data-idx="' + oi + '"' + (chk ? ' disabled' : '') + '><strong>' + String.fromCharCode(65 + oi) + '.</strong><span>' + escHtml(opt) + '</span></button>';
+        });
+        html += '</div>';
+        if (chk) html += '<div class="fb-box"><strong style="color:' + (ans === q.a ? 'var(--emerald-700)' : 'var(--rose-700)') + ';">' + (ans === q.a ? 'Correct! ' : 'Incorrect. ') + '</strong>' + escHtml(q.e) + '</div>';
+      } else if (q.qt === 'id') {
+        const ok = checkIdAns(q, ans, qzState.ov[q.id]);
+        html += '<input type="text" class="text-in" data-qz-text="' + q.id + '" value="' + escHtml(ans || '') + '" placeholder="Type exact answer..."' + (chk ? ' disabled' : '') + '>';
+        if (chk) {
+          html += '<div class="fb-box"><div class="row" style="justify-content:space-between;margin-bottom:0.3rem;"><span><strong style="color:' + (ok ? 'var(--emerald-700)' : 'var(--rose-700)') + ';">' + (ok ? 'Correct!' : 'Incorrect.') + '</strong> Official Answer: <strong>' + escHtml(q.c) + '</strong></span>';
+          if (!ok) html += '<button type="button" class="btn btn-dark btn-sm" data-qz-ov="' + q.id + '">Mark My Answer Correct</button>';
+          html += '</div><div>' + escHtml(q.e) + '</div></div>';
+        }
+      } else if (q.qt === 'odd') {
+        html += '<div class="odd-grid">';
+        q.items.forEach(function(it, ii) {
+          let bCls = '';
+          if (chk) { if (ii === q.a) bCls = 'ans-ok'; else if (ans === ii) bCls = 'ans-bad'; }
+          else if (ans === ii) bCls = 'selected';
+          html += '<button type="button" class="opt-btn ' + bCls + '" data-qz-opt="' + q.id + '" data-idx="' + ii + '"' + (chk ? ' disabled' : '') + '><strong>' + String.fromCharCode(65 + ii) + '.</strong><span>' + it + '</span></button>';
+        });
+        html += '</div>';
+        if (chk) html += '<div class="fb-box"><strong style="color:' + (ans === q.a ? 'var(--emerald-700)' : 'var(--rose-700)') + ';">' + (ans === q.a ? 'Correct! ' : 'Incorrect. ') + '</strong>' + escHtml(q.e) + '</div>';
+      } else if (q.qt === 'sr') {
+        const pts = qzState.srPts[q.id] !== undefined ? qzState.srPts[q.id] : 0;
+        html += '<textarea class="area-in" data-qz-text="' + q.id + '" placeholder="Write your step-by-step solution..."' + (chk ? ' disabled' : '') + '>' + escHtml(ans || '') + '</textarea>';
+        if (chk) {
+          html += '<div class="fb-box"><div style="margin-bottom:0.4rem;"><strong style="color:var(--indigo-600);">Model Solution:</strong> ' + escHtml(q.model) + '</div><div class="sr-bar"><strong style="font-size:0.78rem;">Self-Score (' + pts + '/5):</strong>';
+          for (let p = 0; p <= 5; p++) {
+            html += '<button type="button" class="sr-pt ' + (pts === p ? 'active' : '') + '" data-qz-srpt="' + q.id + '" data-pts="' + p + '">' + p + '</button>';
+          }
+          html += '</div></div>';
+        }
+      }
+
+      if (instant && !chk) {
+        html += '<div style="margin-top:0.65rem;"><button type="button" class="btn btn-dark btn-sm" data-qz-check="' + q.id + '">Check Answer</button></div>';
+      }
+      html += '</div>';
+    });
+
+    document.getElementById('quiz-mount').innerHTML = html;
+  }
+
+  function updateQuizScore() {
+    let earned = 0, max = 0;
+    qzItems.forEach(function(q) {
+      if (q.qt === 'mc' || q.qt === 'odd') { max += 1; if (qzState.ans[q.id] === q.a) earned += 1; }
+      else if (q.qt === 'id') { max += 1; if (checkIdAns(q, qzState.ans[q.id], qzState.ov[q.id])) earned += 1; }
+      else if (q.qt === 'sr') { max += 5; earned += (qzState.srPts[q.id] || 0); }
+    });
+    const pct = max > 0 ? Math.round((earned / max) * 100) : 0;
+    document.getElementById('qz-score').textContent = earned + ' / ' + max;
+    document.getElementById('qz-pct').textContent = pct + '%';
+    document.getElementById('quiz-results').classList.remove('hidden');
+  }
+
+  function submitAllQuiz() {
+    qzItems.forEach(function(q) {
+      qzState.chk[q.id] = true;
+      if (q.qt === 'sr' && qzState.srPts[q.id] === undefined) {
+        const len = (qzState.ans[q.id] || '').trim().length;
+        qzState.srPts[q.id] = len >= 120 ? 4 : (len >= 40 ? 2 : 0);
+      }
+    });
+    renderQuiz();
+    updateQuizScore();
+    jumpToId('quiz-results');
+  }
+
+  /* =========================================================================
+     6. BOOTSTRAP & EVENT DELEGATION
+     ========================================================================= */
+  document.addEventListener('DOMContentLoaded', function() {
+    // 1. Bind Top Navigation FIRST
+    try {
+      document.getElementById('main-nav').addEventListener('click', function(e) {
+        const btn = e.target.closest('.nav-btn[data-tab]');
+        if (btn) switchTab(btn.getAttribute('data-tab'));
+      });
+    } catch (e) {}
+
+    // 2. Bind Review Controls
+    try {
+      document.getElementById('toc-select').addEventListener('change', function() { jumpToId(this.value); });
+      document.getElementById('btn-print-pdf').addEventListener('click', function() { window.print(); });
+    } catch (e) {}
+
+    // 3. Bind Interactive Unit Circle
+    try {
+      renderUnitCircle();
+      buildUnitCircleTable();
+      document.getElementById('unit-circle-svg').addEventListener('click', function(e) {
+        const node = e.target.closest('[data-uc-idx]');
+        if (node) {
+          selectedUcIdx = parseInt(node.getAttribute('data-uc-idx'), 10) || 0;
+          renderUnitCircle();
+        }
+      });
+    } catch (e) {}
+
+    // 4. Bind Exam Engine
+    try {
+      document.getElementById('btn-new-exam').addEventListener('click', generateNewExam);
+      document.getElementById('btn-retake-exam').addEventListener('click', generateNewExam);
+      document.getElementById('btn-submit-exam').addEventListener('click', submitExam);
+
+      document.getElementById('panel-exam').addEventListener('click', function(e) {
+        const jBtn = e.target.closest('[data-jump]');
+        if (jBtn) { jumpToId(jBtn.getAttribute('data-jump')); return; }
+
+        const mcBtn = e.target.closest('[data-ex-mc]');
+        if (mcBtn && !exState.sub) {
+          exState.mc[mcBtn.getAttribute('data-ex-mc')] = parseInt(mcBtn.getAttribute('data-idx'), 10);
+          updateExamProgress(); renderExam(); return;
+        }
+        const oddBtn = e.target.closest('[data-ex-odd]');
+        if (oddBtn && !exState.sub) {
+          exState.odd[oddBtn.getAttribute('data-ex-odd')] = parseInt(oddBtn.getAttribute('data-idx'), 10);
+          updateExamProgress(); renderExam(); return;
+        }
+        const ovBtn = e.target.closest('[data-ex-ov]');
+        if (ovBtn) {
+          exState.idOv[ovBtn.getAttribute('data-ex-ov')] = true;
+          calcExamScore(); renderExam(); return;
+        }
+        const srBtn = e.target.closest('[data-ex-srpt]');
+        if (srBtn) {
+          exState.srPts[srBtn.getAttribute('data-ex-srpt')] = parseInt(srBtn.getAttribute('data-pts'), 10);
+          calcExamScore(); renderExam(); return;
+        }
+      });
+
+      document.getElementById('exam-mount').addEventListener('input', function(e) {
+        const idIn = e.target.closest('[data-ex-id]');
+        if (idIn) { exState.id[idIn.getAttribute('data-ex-id')] = idIn.value; updateExamProgress(); return; }
+        const srIn = e.target.closest('[data-ex-sr]');
+        if (srIn) { exState.sr[srIn.getAttribute('data-ex-sr')] = srIn.value; updateExamProgress(); return; }
+      });
+
+      generateNewExam();
+    } catch (e) {}
+
+    // 5. Bind Quiz Engine
+    try {
+      document.getElementById('btn-new-quiz').addEventListener('click', generateNewQuiz);
+      document.getElementById('btn-retry-quiz').addEventListener('click', generateNewQuiz);
+      document.getElementById('btn-submit-quiz').addEventListener('click', submitAllQuiz);
+      document.getElementById('qf-mode').addEventListener('change', renderQuiz);
+
+      document.getElementById('quiz-mount').addEventListener('click', function(e) {
+        const optBtn = e.target.closest('[data-qz-opt]');
+        if (optBtn) {
+          const qid = optBtn.getAttribute('data-qz-opt');
+          if (!qzState.chk[qid]) {
+            qzState.ans[qid] = parseInt(optBtn.getAttribute('data-idx'), 10);
+            renderQuiz();
+          }
+          return;
+        }
+        const chkBtn = e.target.closest('[data-qz-check]');
+        if (chkBtn) {
+          const qid = chkBtn.getAttribute('data-qz-check');
+          qzState.chk[qid] = true;
+          const q = qzItems.find(function(x) { return x.id === qid; });
+          if (q && q.qt === 'sr' && qzState.srPts[qid] === undefined) {
+            const len = (qzState.ans[qid] || '').trim().length;
+            qzState.srPts[qid] = len >= 120 ? 4 : (len >= 40 ? 2 : 0);
+          }
+          renderQuiz();
+          if (qzItems.every(function(x) { return !!qzState.chk[x.id]; })) updateQuizScore();
+          return;
+        }
+        const ovBtn = e.target.closest('[data-qz-ov]');
+        if (ovBtn) {
+          qzState.ov[ovBtn.getAttribute('data-qz-ov')] = true;
+          renderQuiz(); updateQuizScore(); return;
+        }
+        const srBtn = e.target.closest('[data-qz-srpt]');
+        if (srBtn) {
+          qzState.srPts[srBtn.getAttribute('data-qz-srpt')] = parseInt(srBtn.getAttribute('data-pts'), 10);
+          renderQuiz(); updateQuizScore(); return;
+        }
+      });
+
+      document.getElementById('quiz-mount').addEventListener('input', function(e) {
+        const tIn = e.target.closest('[data-qz-text]');
+        if (tIn) qzState.ans[tIn.getAttribute('data-qz-text')] = tIn.value;
+      });
+
+      generateNewQuiz();
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
